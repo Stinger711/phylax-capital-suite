@@ -127,6 +127,16 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;mi
   .tab-btn{white-space:nowrap;flex-shrink:0;padding:7px 12px!important}
   .topbar{flex-wrap:wrap;gap:8px}
 }
+
+.badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:5px;margin-bottom:10px}
+.badge.data{background:rgba(64,200,128,.12);border:1px solid rgba(64,200,128,.35);color:#40c880}
+.badge.mod{background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.35);color:#e8a020}
+.rung{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:4px}
+.rung th{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)}
+.rung th:first-child,.rung td:first-child{text-align:left}
+.rung td{font-family:'DM Mono',monospace;text-align:right;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--plat)}
+.decomp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+@media(max-width:700px){.decomp{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -160,7 +170,7 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;mi
     </svg>
     <div>
       <div class="brand-name">Phylax Capital &nbsp;·&nbsp; Macro Protector Fund</div>
-      <div class="brand-tag">Historical Crash Scenarios &nbsp;·&nbsp; Phylax Capital &nbsp;·&nbsp; For Professional Investors Only</div>
+      <div class="brand-tag">Historical Crash Scenarios &nbsp;·&nbsp; Current Strategy (v52 engine) &nbsp;·&nbsp; For Professional Investors Only</div>
     </div>
   </div>
   <div class="topbar-right">
@@ -174,281 +184,356 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;mi
   <button class="tab-btn t911 active" onclick="showTab('t911')">&#9632; September 2001 &mdash; 9/11 Attacks</button>
   <button class="tab-btn tgfc" onclick="showTab('tgfc')">&#9632; Q4 2008 &mdash; Global Financial Crisis</button>
   <button class="tab-btn tcov" onclick="showTab('tcov')">&#9632; Q1 2020 &mdash; COVID-19 Pandemic</button>
-  <button class="tab-btn t22"  onclick="showTab('t22')">&#9632; Q2 2022 &mdash; Rate Shock &amp; Ukraine</button>
+  <button class="tab-btn t22" onclick="showTab('t22')">&#9632; Q2 2022 &mdash; Rate Shock &amp; Ukraine</button>
 </div>
 
-<!-- ═══════════════════ 9/11 ═══════════════════ -->
 <div class="tab-pane active" id="t911">
   <div class="ev-header col-911">
     <div>
-      <div class="ev-title" style="color:#a060e0">September 11, 2001 &mdash; Terror Attacks</div>
+      <span class="badge mod">Modelled inputs — no SAVI history held; entry vol assumed, exit vol from the spike model</span>
+      <div class="ev-title" style="color:#a060e0">September 2001 &mdash; 9/11 Attacks</div>
       <div class="ev-date">1 July 2001 → 21 September 2001 &nbsp;·&nbsp; 82 days</div>
-      <div class="ev-context">Al-Qaeda's coordinated attacks on New York and Washington caused the immediate closure of US equity markets for four trading days — the longest shutdown since 1933. When markets reopened, a global risk-off wave struck every exchange. The JSE was already weakened by the dot-com aftermath and rand pressure. In the two weeks following the attacks, the ALSI fell sharply as foreign capital fled emerging markets en masse. JIBAR stood at 10.25%, making the option budget meaningful despite the modest fund size.</div>
+      <div class="ev-context">When US markets reopened after the 9/11 attacks, a global risk-off wave hit emerging markets. The JSE had already been weakened by the dot-com aftermath and rand pressure, and the All Share fell sharply as foreign capital left. The index levels and the 10.25% rate are carried over from the earlier version of this page and have not been re-verified; there is no SAVI history for 2001, so entry vol is assumed.</div>
     </div>
     <div class="ev-drop">
-      <div class="ev-drop-label">ALSI Decline</div>
+      <div class="ev-drop-label">ALSI Decline (entry → exit)</div>
       <div class="ev-drop-val">&minus;15.7%</div>
-      <div class="ev-drop-sub">9 200 &rarr; 7 760 pts<br>Over 82 days</div>
+      <div class="ev-drop-sub">9 200 &rarr; 7 760 pts<br>SAVI 19.0% &rarr; 33.7% (modelled)</div>
     </div>
   </div>
 
   <div class="kpi-strip">
-    <div class="kpi"><div class="kpi-lbl">Fund Return</div><div class="kpi-val green">+31.3%</div><div class="kpi-sub">On R25m sleeve</div></div>
-    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 11.73m</div><div class="kpi-sub">2.3% of total portfolio</div></div>
-    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">19.0×</div><div class="kpi-sub">Saved ÷ option cost</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (no Phylax)</div><div class="kpi-val red">&minus;R 78.3m</div><div class="kpi-sub">&minus;15.7% of R500m</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (with Phylax)</div><div class="kpi-val plat">&minus;R 66.5m</div><div class="kpi-sub">&minus;13.3% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Fund Return (net)</div><div class="kpi-val green">+7.3%</div><div class="kpi-sub">On the R25m sleeve, after all fees incl. accrued performance fee</div></div>
+    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 5.52m</div><div class="kpi-sub">vs a fully invested portfolio · 1.1% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">3.3×</div><div class="kpi-sub">Capital saved ÷ option premium paid</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (no Phylax)</div><div class="kpi-val red">−14.80%</div><div class="kpi-sub">−R 73.99m of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (with Phylax)</div><div class="kpi-val plat">−13.69%</div><div class="kpi-sub">−R 68.47m of R500m</div></div>
   </div>
 
   <div class="compare">
     <div class="ccard bad">
       <div class="cc-lbl bad">Without Phylax</div>
-      <div class="cc-val bad">R 421.7m</div>
-      <div class="cc-delta" style="color:var(--red)">&minus;R 78.3m &nbsp;/&nbsp; &minus;15.65%</div>
+      <div class="cc-val bad">R 426.01m</div>
+      <div class="cc-delta" style="color:var(--red)">−R 73.99m &nbsp;/&nbsp; −14.80%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.0m</span></div>
-        <div class="cc-row"><span class="cc-rk">Full equity loss (−15.7%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 78.3m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--red)">&minus;15.65%</span></div>
+        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.00m</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity price return</span><span class="cc-rv" style="color:var(--red)">−15.7%</span></div>
+        <div class="cc-row"><span class="cc-rk">Dividends (3.8% p.a. over 82d)</span><span class="cc-rv">+0.85%</span></div>
       </div>
     </div>
     <div class="ccard good">
       <div class="cc-lbl good">With Phylax (5% carve-out)</div>
-      <div class="cc-val good">R 433.5m</div>
-      <div class="cc-delta" style="color:var(--teal2)">&minus;R 66.5m &nbsp;/&nbsp; &minus;13.30%</div>
+      <div class="cc-val good">R 431.53m</div>
+      <div class="cc-delta" style="color:var(--teal2)">−R 68.47m &nbsp;/&nbsp; −13.69%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Equity book (R475m × −15.7%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 74.6m</span></div>
-        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m → </span><span class="cc-rv" style="color:var(--teal2)">R 32.8m</span></div>
-        <div class="cc-row"><span class="cc-rk">Options payout (520 pts × 1 622)</span><span class="cc-rv" style="color:var(--green2)">R 8.43m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--teal2)">&minus;13.30%</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity book R475m</span><span class="cc-rv" style="color:var(--red)">R 404.71m</span></div>
+        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m →</span><span class="cc-rv" style="color:var(--teal2)">R 26.82m</span></div>
+        <div class="cc-row"><span class="cc-rk">Option book (mark-to-market)</span><span class="cc-rv" style="color:var(--green2)">R 3.47m</span></div>
       </div>
     </div>
   </div>
 
   <div class="panel">
-    <div class="sh c-gold">Option Mechanics</div>
+    <div class="sh c-gold">Where the saving comes from</div>
+    <div class="decomp">
+      <div class="mech"><div class="mech-lbl">Options, net of premium</div><div class="mech-val" style="color:var(--green2)">+R 1.76m</div></div>
+      <div class="mech"><div class="mech-lbl">Sleeve in cash, not equity</div><div class="mech-val" style="color:var(--teal2)">+R 4.27m</div></div>
+      <div class="mech"><div class="mech-lbl">Mgmt + service fees (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 128k</div></div>
+      <div class="mech"><div class="mech-lbl">Performance fee accrued (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 375k</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6">The second line is the carve-out itself: R25m held in ZARONIA-linked cash instead of equity. It is not option performance, and it would also be earned by simply holding 5% in cash. It is shown separately so the option contribution is not overstated.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Ladder bought on day one &mdash; 01 Jul 2001</div>
+    <table class="rung">
+      <thead><tr><th>Expiry</th><th>Days</th><th>Weight</th><th>Contracts</th><th>Price / contract</th><th>Strike vol (incl. skew)</th><th>Premium</th></tr></thead>
+      <tbody><tr><td>20 Sep 2001</td><td>81</td><td>40%</td><td>737</td><td>R 909</td><td>34.0%</td><td>R 670k</td></tr><tr><td>20 Dec 2001</td><td>172</td><td>35%</td><td>362</td><td>R 2k</td><td>30.2%</td><td>R 585k</td></tr><tr><td>21 Mar 2002</td><td>263</td><td>15%</td><td>116</td><td>R 2k</td><td>28.8%</td><td>R 249k</td></tr><tr><td>20 Jun 2002</td><td>354</td><td>10%</td><td>65</td><td>R 3k</td><td>28.1%</td><td>R 167k</td></tr></tbody>
+    </table>
+    <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6">Strike 7 820 (15% below 9 200). Weights follow the SAVI signal (19.0% entry vol). Budget = par-headroom R 1.76m × 95% deployed = R 1.67m; premium paid R 1.67m.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Mechanics</div>
     <div class="mech-grid">
-      <div class="mech"><div class="mech-lbl">ALSI at Entry</div><div class="mech-val">9 200 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Strike (10% OTM)</div><div class="mech-val">8 280 pts</div></div>
-      <div class="mech"><div class="mech-lbl">JIBAR</div><div class="mech-val">10.25%</div></div>
-      <div class="mech"><div class="mech-lbl">Implied Vol</div><div class="mech-val">19.0%</div></div>
-      <div class="mech"><div class="mech-lbl">Put Premium</div><div class="mech-val">38 pts = R380</div></div>
-      <div class="mech"><div class="mech-lbl">Option Budget</div><div class="mech-val">R 616 274</div></div>
-      <div class="mech"><div class="mech-lbl">Contracts Purchased</div><div class="mech-val">1 622</div></div>
-      <div class="mech"><div class="mech-lbl">Cash Core (JIBAR note)</div><div class="mech-val">R 24.38m</div></div>
-      <div class="mech"><div class="mech-lbl">ALSI at Expiry</div><div class="mech-val">7 760 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Intrinsic Value</div><div class="mech-val">520 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Total Payout</div><div class="mech-val">R 8.43m</div></div>
-      <div class="mech"><div class="mech-lbl">Fund NAV at Exit</div><div class="mech-val">R 32.82m</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at entry</div><div class="mech-val">9 200 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Strike (15% OTM)</div><div class="mech-val">7 820 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Rate (JIBAR → ZARONIA −15bps)</div><div class="mech-val">10.25% → 10.10%</div></div>
+      <div class="mech"><div class="mech-lbl">Entry SAVI</div><div class="mech-val">19.0%</div></div>
+      <div class="mech"><div class="mech-lbl">Premium paid</div><div class="mech-val">R 1.67m</div></div>
+      <div class="mech"><div class="mech-lbl">Contracts</div><div class="mech-val">1280</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at exit</div><div class="mech-val">7 760 pts</div></div>
+      <div class="mech"><div class="mech-lbl">SAVI at exit (modelled)</div><div class="mech-val">33.7%</div></div>
+      <div class="mech"><div class="mech-lbl">Option book value</div><div class="mech-val">R 3.47m</div></div>
+      <div class="mech"><div class="mech-lbl">of which intrinsic</div><div class="mech-val">R 768k</div></div>
+      <div class="mech"><div class="mech-lbl">Cash core at exit</div><div class="mech-val">R 23.73m</div></div>
+      <div class="mech"><div class="mech-lbl">Fund NAV at exit</div><div class="mech-val">R 26.82m</div></div>
     </div>
   </div>
-  <div class="note"><strong>Note:</strong> The Macro Protector Fund and RIHF regulatory framework did not exist in 2001. This is a hypothetical reconstruction to illustrate what the strategy would have returned had it been operational. SAFEX-listed ALSI options were available from 1996. JIBAR and vol inputs are sourced from historical SA rates data. All figures verified by Black-Scholes (scipy) with q=3.8% ALSI dividend yield.</div>
-  <div class="disc">Hypothetical backtest. Past modelled performance does not guarantee future results. Capital guarantee applies at quarterly exit windows only. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
+  <div class="note"><strong>How to read this:</strong> Index levels and rate carried from the earlier page (not re-verified); entry SAVI assumed at 19%; exit vol from the central spike model. Treat as illustrative. The ladder is bought once and held — no rolling, no crash-harvest and no re-hedge is simulated, and the options are marked at model mid-prices, not sold. If the option book were realised at a 25% discount to mid, the fund return would be +4.6% instead of +7.3%. Skew is an assumed placeholder (not calibrated to SAFEX data). The performance fee is accrued at 20% (+VAT) of NAV above the ZARONIA hurdle; it would crystallise at the next SAFEX expiry.</div>
+  <div class="disc">Hypothetical reconstruction. The fund did not exist in this period. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
 </div>
 
-<!-- ═══════════════════ GFC ═══════════════════ -->
 <div class="tab-pane" id="tgfc">
   <div class="ev-header col-gfc">
     <div>
+      <span class="badge data">Daily All Share & SAVI closes (your data files) · All Share used as a proxy for J200</span>
       <div class="ev-title" style="color:var(--red2)">Q4 2008 &mdash; Global Financial Crisis</div>
-      <div class="ev-date">1 October 2008 → 19 December 2008 &nbsp;·&nbsp; 79 days (Q4 expiry)</div>
-      <div class="ev-context">The collapse of Lehman Brothers on September 15 triggered the worst financial crisis since the Great Depression. By October 2008, credit markets had frozen globally. The ALSI had already fallen from its May 2008 peak of ~32,500 pts, but the October–November period saw the most violent single-quarter destruction in modern JSE history. JIBAR peaked at 12.5% as the SARB held rates before beginning a cutting cycle in December. Volatility was elevated but pre-spike vol of ~24% was used for the entry pricing — the SAVI equivalent would have spiked to 40–50% after entry, massively increasing the value of the put positions.</div>
+      <div class="ev-date">1 September 2008 → 20 November 2008 &nbsp;·&nbsp; 80 days</div>
+      <div class="ev-context">Lehman's collapse on 15 September 2008 froze global credit. Your daily data show the All Share falling from 26,857 on 1 September to a low of 17,814 on 20 November, with SAVI climbing from 27.9% to 57.0% (peaking at 58.0% on 27 October). The ladder is assumed bought on 1 September, already in a fairly elevated vol regime, and marked at the 20 November low. The earlier version of this page used a different index path that your own data does not support. The 12% rate is approximate.</div>
     </div>
     <div class="ev-drop">
-      <div class="ev-drop-label">ALSI Decline (Q4)</div>
-      <div class="ev-drop-val">&minus;33.1%</div>
-      <div class="ev-drop-sub">27 800 &rarr; 18 600 pts<br>Single quarter</div>
+      <div class="ev-drop-label">ALSI Decline (entry → exit)</div>
+      <div class="ev-drop-val">&minus;33.7%</div>
+      <div class="ev-drop-sub">26 857 &rarr; 17 814 pts<br>SAVI 27.9% &rarr; 57.0% (actual)</div>
     </div>
   </div>
 
   <div class="kpi-strip">
-    <div class="kpi"><div class="kpi-lbl">Fund Return</div><div class="kpi-val green">+81.5%</div><div class="kpi-sub">On R25m sleeve</div></div>
-    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 28.65m</div><div class="kpi-sub">5.7% of total portfolio</div></div>
-    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">38.3×</div><div class="kpi-sub">Saved ÷ option cost</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (no Phylax)</div><div class="kpi-val red">&minus;R 165.5m</div><div class="kpi-sub">&minus;33.1% of R500m</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (with Phylax)</div><div class="kpi-val plat">&minus;R 136.8m</div><div class="kpi-sub">&minus;27.4% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Fund Return (net)</div><div class="kpi-val green">+36.2%</div><div class="kpi-sub">On the R25m sleeve, after all fees incl. accrued performance fee</div></div>
+    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 17.25m</div><div class="kpi-sub">vs a fully invested portfolio · 3.5% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">9.1×</div><div class="kpi-sub">Capital saved ÷ option premium paid</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (no Phylax)</div><div class="kpi-val red">−32.84%</div><div class="kpi-sub">−R 164.18m of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (with Phylax)</div><div class="kpi-val plat">−29.39%</div><div class="kpi-sub">−R 146.93m of R500m</div></div>
   </div>
 
   <div class="compare">
     <div class="ccard bad">
       <div class="cc-lbl bad">Without Phylax</div>
-      <div class="cc-val bad">R 334.5m</div>
-      <div class="cc-delta" style="color:var(--red)">&minus;R 165.5m &nbsp;/&nbsp; &minus;33.10%</div>
+      <div class="cc-val bad">R 335.82m</div>
+      <div class="cc-delta" style="color:var(--red)">−R 164.18m &nbsp;/&nbsp; −32.84%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.0m</span></div>
-        <div class="cc-row"><span class="cc-rk">Full equity loss (−33.1%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 165.5m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--red)">&minus;33.10%</span></div>
+        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.00m</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity price return</span><span class="cc-rv" style="color:var(--red)">−33.7%</span></div>
+        <div class="cc-row"><span class="cc-rk">Dividends (3.8% p.a. over 80d)</span><span class="cc-rv">+0.83%</span></div>
       </div>
     </div>
     <div class="ccard good">
       <div class="cc-lbl good">With Phylax (5% carve-out)</div>
-      <div class="cc-val good">R 363.2m</div>
-      <div class="cc-delta" style="color:var(--teal2)">&minus;R 136.8m &nbsp;/&nbsp; &minus;27.36%</div>
+      <div class="cc-val good">R 353.07m</div>
+      <div class="cc-delta" style="color:var(--teal2)">−R 146.93m &nbsp;/&nbsp; −29.39%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Equity book (R475m × −33.1%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 157.2m</span></div>
-        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m → </span><span class="cc-rv" style="color:var(--teal2)">R 45.4m</span></div>
-        <div class="cc-row"><span class="cc-rk">Options payout (6 420 pts × 329)</span><span class="cc-rv" style="color:var(--green2)">R 21.12m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--teal2)">&minus;27.36%</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity book R475m</span><span class="cc-rv" style="color:var(--red)">R 319.03m</span></div>
+        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m →</span><span class="cc-rv" style="color:var(--teal2)">R 34.05m</span></div>
+        <div class="cc-row"><span class="cc-rk">Option book (mark-to-market)</span><span class="cc-rv" style="color:var(--green2)">R 12.99m</span></div>
       </div>
     </div>
   </div>
 
   <div class="panel">
-    <div class="sh c-gold">Option Mechanics</div>
+    <div class="sh c-gold">Where the saving comes from</div>
+    <div class="decomp">
+      <div class="mech"><div class="mech-lbl">Options, net of premium</div><div class="mech-val" style="color:var(--green2)">+R 11.04m</div></div>
+      <div class="mech"><div class="mech-lbl">Sleeve in cash, not equity</div><div class="mech-val" style="color:var(--teal2)">+R 8.86m</div></div>
+      <div class="mech"><div class="mech-lbl">Mgmt + service fees (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 141k</div></div>
+      <div class="mech"><div class="mech-lbl">Performance fee accrued (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 2.51m</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6">The second line is the carve-out itself: R25m held in ZARONIA-linked cash instead of equity. It is not option performance, and it would also be earned by simply holding 5% in cash. It is shown separately so the option contribution is not overstated.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Ladder bought on day one &mdash; 01 Sep 2008</div>
+    <table class="rung">
+      <thead><tr><th>Expiry</th><th>Days</th><th>Weight</th><th>Contracts</th><th>Price / contract</th><th>Strike vol (incl. skew)</th><th>Premium</th></tr></thead>
+      <tbody><tr><td>18 Dec 2008</td><td>108</td><td>55%</td><td>176</td><td>R 6k</td><td>41.6%</td><td>R 1.11m</td></tr><tr><td>19 Mar 2009</td><td>199</td><td>30%</td><td>63</td><td>R 9k</td><td>39.1%</td><td>R 595k</td></tr><tr><td>18 Jun 2009</td><td>290</td><td>10%</td><td>17</td><td>R 12k</td><td>38.1%</td><td>R 200k</td></tr><tr><td>17 Sep 2009</td><td>381</td><td>5%</td><td>0</td><td>R 14k</td><td>37.6%</td><td>R 0</td></tr></tbody>
+    </table>
+    <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6">Strike 22 829 (15% below 26 857). Weights follow the SAVI signal (27.9% entry vol). Budget = par-headroom R 2.12m × 95% deployed = R 2.01m; premium paid R 1.90m. Rungs showing 0 contracts fell below the 10-contract minimum at this sleeve size.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Mechanics</div>
     <div class="mech-grid">
-      <div class="mech"><div class="mech-lbl">ALSI at Entry</div><div class="mech-val">27 800 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Strike (10% OTM)</div><div class="mech-val">25 020 pts</div></div>
-      <div class="mech"><div class="mech-lbl">JIBAR</div><div class="mech-val">12.50%</div></div>
-      <div class="mech"><div class="mech-lbl">Implied Vol (entry)</div><div class="mech-val">24.0%</div></div>
-      <div class="mech"><div class="mech-lbl">Put Premium</div><div class="mech-val">227 pts = R2 266</div></div>
-      <div class="mech"><div class="mech-lbl">Option Budget</div><div class="mech-val">R 747 508</div></div>
-      <div class="mech"><div class="mech-lbl">Contracts Purchased</div><div class="mech-val">329</div></div>
-      <div class="mech"><div class="mech-lbl">Cash Core (JIBAR note)</div><div class="mech-val">R 24.25m</div></div>
-      <div class="mech"><div class="mech-lbl">ALSI at Expiry</div><div class="mech-val">18 600 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Intrinsic Value</div><div class="mech-val">6 420 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Total Payout</div><div class="mech-val">R 21.12m</div></div>
-      <div class="mech"><div class="mech-lbl">Fund NAV at Exit</div><div class="mech-val">R 45.37m</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at entry</div><div class="mech-val">26 857 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Strike (15% OTM)</div><div class="mech-val">22 829 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Rate (JIBAR → ZARONIA −15bps)</div><div class="mech-val">12.00% → 11.85%</div></div>
+      <div class="mech"><div class="mech-lbl">Entry SAVI</div><div class="mech-val">27.9%</div></div>
+      <div class="mech"><div class="mech-lbl">Premium paid</div><div class="mech-val">R 1.90m</div></div>
+      <div class="mech"><div class="mech-lbl">Contracts</div><div class="mech-val">256</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at exit</div><div class="mech-val">17 814 pts</div></div>
+      <div class="mech"><div class="mech-lbl">SAVI at exit (actual)</div><div class="mech-val">57.0%</div></div>
+      <div class="mech"><div class="mech-lbl">Option book value</div><div class="mech-val">R 12.99m</div></div>
+      <div class="mech"><div class="mech-lbl">of which intrinsic</div><div class="mech-val">R 12.84m</div></div>
+      <div class="mech"><div class="mech-lbl">Cash core at exit</div><div class="mech-val">R 23.56m</div></div>
+      <div class="mech"><div class="mech-lbl">Fund NAV at exit</div><div class="mech-val">R 34.05m</div></div>
     </div>
   </div>
-  <div class="note"><strong>Note:</strong> Entry vol of 24% reflects pre-Lehman collapse levels (Sep 1 2008). By mid-October, SAVI-equivalent vol exceeded 40%, significantly increasing mark-to-market put values above intrinsic. The payout shown uses expiry intrinsic value only — a conservative floor. Mid-quarter NAV would have shown substantially higher unrealised gains. JIBAR peaked at ~13% in Q4 2008 before the SARB began its 500bps cutting cycle in December.</div>
-  <div class="disc">Hypothetical backtest. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
+  <div class="note"><strong>How to read this:</strong> Actual daily All Share and SAVI closes from your data file. The spike model would have over-predicted exit vol here (83% vs 57% actual) because entry vol was already elevated, so actual vol is used. The 12% rate is approximate. The ladder is bought once and held — no rolling, no crash-harvest and no re-hedge is simulated, and the options are marked at model mid-prices, not sold. If the option book were realised at a 25% discount to mid, the fund return would be +26.2% instead of +36.2%. Skew is an assumed placeholder (not calibrated to SAFEX data). The performance fee is accrued at 20% (+VAT) of NAV above the ZARONIA hurdle; it would crystallise at the next SAFEX expiry.</div>
+  <div class="disc">Hypothetical reconstruction. The fund did not exist in this period. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
 </div>
 
-<!-- ═══════════════════ COVID ═══════════════════ -->
 <div class="tab-pane" id="tcov">
   <div class="ev-header col-cov">
     <div>
+      <span class="badge data">Daily All Share & SAVI closes (your data files) · All Share used as a proxy for J200</span>
       <div class="ev-title" style="color:var(--amber)">Q1 2020 &mdash; COVID-19 Pandemic</div>
       <div class="ev-date">2 January 2020 → 19 March 2020 &nbsp;·&nbsp; 77 days</div>
-      <div class="ev-context">The fastest bear market in modern history. From an all-time high of ~59,000 pts in early January, the ALSI collapsed 35.6% in under 11 weeks as the WHO declared a global pandemic on March 11. South Africa announced a national lockdown on March 23. The violence of the sell-off was unprecedented — the JSE fell over 10% in a single session on March 18. JIBAR stood at 6.75% (SARB then cut 300bps between March and July 2020). Entry implied vol of ~16.5% was exceptionally low — markets had priced almost no tail risk. This is why the option budget bought 233 contracts: the options were cheap, making the eventual payout extraordinary relative to cost.</div>
+      <div class="ev-context">The All Share peaked at 59,002 on 17 January and fell 35.7% to a low of 37,963 on 19 March, with SAVI rising from 15.9% to 47.1% (49.0% peak on 27 March). The worst single sessions were 12 March (−9.7%) and 16 March (−8.3%). Entry vol was exceptionally low, which is what made the ladder cheap. The ladder is bought on 2 January and marked at the 19 March low. The 6.75% rate is approximate.</div>
     </div>
     <div class="ev-drop">
-      <div class="ev-drop-label">ALSI Decline</div>
-      <div class="ev-drop-val">&minus;35.6%</div>
-      <div class="ev-drop-sub">59 000 &rarr; 37 985 pts<br>77 days</div>
+      <div class="ev-drop-label">ALSI Decline (entry → exit)</div>
+      <div class="ev-drop-val">&minus;34.2%</div>
+      <div class="ev-drop-sub">57 718 &rarr; 37 963 pts<br>SAVI 15.9% &rarr; 47.1% (actual)</div>
     </div>
   </div>
 
   <div class="kpi-strip">
-    <div class="kpi"><div class="kpi-lbl">Fund Return</div><div class="kpi-val green">+139.2%</div><div class="kpi-sub">On R25m sleeve</div></div>
-    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 43.71m</div><div class="kpi-sub">8.7% of total portfolio</div></div>
-    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">106.8×</div><div class="kpi-sub">Saved ÷ option cost</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (no Phylax)</div><div class="kpi-val red">&minus;R 178.1m</div><div class="kpi-sub">&minus;35.6% of R500m</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (with Phylax)</div><div class="kpi-val plat">&minus;R 134.4m</div><div class="kpi-sub">&minus;26.9% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Fund Return (net)</div><div class="kpi-val green">+40.6%</div><div class="kpi-sub">On the R25m sleeve, after all fees incl. accrued performance fee</div></div>
+    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 18.52m</div><div class="kpi-sub">vs a fully invested portfolio · 3.7% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">19.7×</div><div class="kpi-sub">Capital saved ÷ option premium paid</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (no Phylax)</div><div class="kpi-val red">−33.43%</div><div class="kpi-sub">−R 167.13m of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (with Phylax)</div><div class="kpi-val plat">−29.72%</div><div class="kpi-sub">−R 148.61m of R500m</div></div>
   </div>
 
   <div class="compare">
     <div class="ccard bad">
       <div class="cc-lbl bad">Without Phylax</div>
-      <div class="cc-val bad">R 321.9m</div>
-      <div class="cc-delta" style="color:var(--red)">&minus;R 178.1m &nbsp;/&nbsp; &minus;35.62%</div>
+      <div class="cc-val bad">R 332.87m</div>
+      <div class="cc-delta" style="color:var(--red)">−R 167.13m &nbsp;/&nbsp; −33.43%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.0m</span></div>
-        <div class="cc-row"><span class="cc-rk">Full equity loss (−35.6%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 178.1m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--red)">&minus;35.62%</span></div>
+        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.00m</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity price return</span><span class="cc-rv" style="color:var(--red)">−34.2%</span></div>
+        <div class="cc-row"><span class="cc-rk">Dividends (3.8% p.a. over 77d)</span><span class="cc-rv">+0.80%</span></div>
       </div>
     </div>
     <div class="ccard good">
       <div class="cc-lbl good">With Phylax (5% carve-out)</div>
-      <div class="cc-val good">R 365.6m</div>
-      <div class="cc-delta" style="color:var(--teal2)">&minus;R 134.4m &nbsp;/&nbsp; &minus;26.88%</div>
+      <div class="cc-val good">R 351.39m</div>
+      <div class="cc-delta" style="color:var(--teal2)">−R 148.61m &nbsp;/&nbsp; −29.72%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Equity book (R475m × −35.6%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 169.2m</span></div>
-        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m → </span><span class="cc-rv" style="color:var(--teal2)">R 59.8m</span></div>
-        <div class="cc-row"><span class="cc-rk">Options payout (15 115 pts × 233)</span><span class="cc-rv" style="color:var(--green2)">R 35.22m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--teal2)">&minus;26.88%</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity book R475m</span><span class="cc-rv" style="color:var(--red)">R 316.23m</span></div>
+        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m →</span><span class="cc-rv" style="color:var(--teal2)">R 35.16m</span></div>
+        <div class="cc-row"><span class="cc-rk">Option book (mark-to-market)</span><span class="cc-rv" style="color:var(--green2)">R 13.81m</span></div>
       </div>
     </div>
   </div>
 
   <div class="panel">
-    <div class="sh c-gold">Option Mechanics</div>
+    <div class="sh c-gold">Where the saving comes from</div>
+    <div class="decomp">
+      <div class="mech"><div class="mech-lbl">Options, net of premium</div><div class="mech-val" style="color:var(--green2)">+R 12.86m</div></div>
+      <div class="mech"><div class="mech-lbl">Sleeve in cash, not equity</div><div class="mech-val" style="color:var(--teal2)">+R 8.71m</div></div>
+      <div class="mech"><div class="mech-lbl">Mgmt + service fees (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 121k</div></div>
+      <div class="mech"><div class="mech-lbl">Performance fee accrued (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 2.93m</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6">The second line is the carve-out itself: R25m held in ZARONIA-linked cash instead of equity. It is not option performance, and it would also be earned by simply holding 5% in cash. It is shown separately so the option contribution is not overstated.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Ladder bought on day one &mdash; 02 Jan 2020</div>
+    <table class="rung">
+      <thead><tr><th>Expiry</th><th>Days</th><th>Weight</th><th>Contracts</th><th>Price / contract</th><th>Strike vol (incl. skew)</th><th>Premium</th></tr></thead>
+      <tbody><tr><td>19 Mar 2020</td><td>77</td><td>20%</td><td>46</td><td>R 4k</td><td>30.6%</td><td>R 190k</td></tr><tr><td>18 Jun 2020</td><td>168</td><td>25%</td><td>30</td><td>R 8k</td><td>26.3%</td><td>R 236k</td></tr><tr><td>17 Sep 2020</td><td>259</td><td>30%</td><td>26</td><td>R 11k</td><td>24.6%</td><td>R 284k</td></tr><tr><td>17 Dec 2020</td><td>350</td><td>25%</td><td>17</td><td>R 13k</td><td>23.7%</td><td>R 229k</td></tr></tbody>
+    </table>
+    <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6">Strike 49 060 (15% below 57 718). Weights follow the SAVI signal (15.9% entry vol). Budget = par-headroom R 1.01m × 95% deployed = R 964k; premium paid R 940k.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Mechanics</div>
     <div class="mech-grid">
-      <div class="mech"><div class="mech-lbl">ALSI at Entry</div><div class="mech-val">59 000 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Strike (10% OTM)</div><div class="mech-val">53 100 pts</div></div>
-      <div class="mech"><div class="mech-lbl">JIBAR</div><div class="mech-val">6.75%</div></div>
-      <div class="mech"><div class="mech-lbl">Implied Vol (entry)</div><div class="mech-val">16.5%</div></div>
-      <div class="mech"><div class="mech-lbl">Put Premium</div><div class="mech-val">175 pts = R1 753</div></div>
-      <div class="mech"><div class="mech-lbl">Option Budget</div><div class="mech-val">R 409 284</div></div>
-      <div class="mech"><div class="mech-lbl">Contracts Purchased</div><div class="mech-val">233</div></div>
-      <div class="mech"><div class="mech-lbl">Cash Core (JIBAR note)</div><div class="mech-val">R 24.59m</div></div>
-      <div class="mech"><div class="mech-lbl">ALSI at Expiry</div><div class="mech-val">37 985 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Intrinsic Value</div><div class="mech-val">15 115 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Total Payout</div><div class="mech-val">R 35.22m</div></div>
-      <div class="mech"><div class="mech-lbl">Fund NAV at Exit</div><div class="mech-val">R 59.81m</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at entry</div><div class="mech-val">57 718 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Strike (15% OTM)</div><div class="mech-val">49 060 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Rate (JIBAR → ZARONIA −15bps)</div><div class="mech-val">6.75% → 6.60%</div></div>
+      <div class="mech"><div class="mech-lbl">Entry SAVI</div><div class="mech-val">15.9%</div></div>
+      <div class="mech"><div class="mech-lbl">Premium paid</div><div class="mech-val">R 940k</div></div>
+      <div class="mech"><div class="mech-lbl">Contracts</div><div class="mech-val">119</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at exit</div><div class="mech-val">37 963 pts</div></div>
+      <div class="mech"><div class="mech-lbl">SAVI at exit (actual)</div><div class="mech-val">47.1%</div></div>
+      <div class="mech"><div class="mech-lbl">Option book value</div><div class="mech-val">R 13.81m</div></div>
+      <div class="mech"><div class="mech-lbl">of which intrinsic</div><div class="mech-val">R 13.21m</div></div>
+      <div class="mech"><div class="mech-lbl">Cash core at exit</div><div class="mech-val">R 24.28m</div></div>
+      <div class="mech"><div class="mech-lbl">Fund NAV at exit</div><div class="mech-val">R 35.16m</div></div>
     </div>
   </div>
-  <div class="note"><strong>The COVID scenario illustrates the most important principle:</strong> Options bought when volatility is low (16.5%) and markets are calm are the cheapest and most effective protection. The R409k option budget — just 1.6% of the R25m sleeve — funded puts that paid out R35.2m. This is why systematic, unconditional quarterly rolling is essential: you cannot know in advance when the next shock will arrive, and waiting for vol to spike before buying protection means you buy at exactly the wrong time.</div>
-  <div class="disc">Hypothetical backtest. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
+  <div class="note"><strong>How to read this:</strong> Actual daily All Share and SAVI closes from your data file. The 6.75% rate is approximate. The ladder is bought once and held — no rolling, no crash-harvest and no re-hedge is simulated, and the options are marked at model mid-prices, not sold. If the option book were realised at a 25% discount to mid, the fund return would be +30.0% instead of +40.6%. Skew is an assumed placeholder (not calibrated to SAFEX data). The performance fee is accrued at 20% (+VAT) of NAV above the ZARONIA hurdle; it would crystallise at the next SAFEX expiry.</div>
+  <div class="disc">Hypothetical reconstruction. The fund did not exist in this period. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
 </div>
 
-<!-- ═══════════════════ 2022 ═══════════════════ -->
 <div class="tab-pane" id="t22">
   <div class="ev-header col-22">
     <div>
-      <div class="ev-title" style="color:var(--teal2)">Q2 2022 &mdash; Ukraine Invasion &amp; Rate Shock</div>
-      <div class="ev-date">1 April 2022 → 30 June 2022 &nbsp;·&nbsp; 91 days (Q2 expiry)</div>
-      <div class="ev-context">Russia's invasion of Ukraine on February 24 2022 shocked commodity and credit markets globally. While the JSE benefited briefly from commodity exposure, aggressive Fed rate hikes (fastest hiking cycle since 1980) and domestic load-shedding concerns dragged the ALSI lower through Q2. From its January 2022 high of ~74,500, the ALSI fell 8.9% to close the quarter at ~67,900 — just above the 10% OTM strike of 67,050. This scenario illustrates the capital guarantee: options expired worthless, but the fund still returned capital in full, and the equity portfolio was marginally better off than an unhedged equivalent due to the carve-out avoiding some equity market exposure.</div>
+      <span class="badge mod">Modelled inputs — no SAVI history held; entry vol assumed, exit vol from the spike model</span>
+      <div class="ev-title" style="color:var(--teal2)">Q2 2022 &mdash; Rate Shock & Ukraine</div>
+      <div class="ev-date">1 April 2022 → 30 June 2022 &nbsp;·&nbsp; 90 days</div>
+      <div class="ev-context">Aggressive US rate hikes and domestic load-shedding concerns dragged the All Share lower through the second quarter. The index levels are carried over from the earlier version of this page and have not been re-verified; the 5% rate is approximate and entry vol is assumed. This is the 'insurance cost' case: the puts finish out of the money, so most of the result is the cost of carrying the protection, not a payout.</div>
     </div>
     <div class="ev-drop">
-      <div class="ev-drop-label">ALSI Decline (Q2)</div>
+      <div class="ev-drop-label">ALSI Decline (entry → exit)</div>
       <div class="ev-drop-val">&minus;8.9%</div>
-      <div class="ev-drop-sub">74 500 &rarr; 67 900 pts<br>Options expired OTM</div>
+      <div class="ev-drop-sub">74 500 &rarr; 67 900 pts<br>SAVI 16.0% &rarr; 22.5% (modelled)</div>
     </div>
   </div>
 
   <div class="kpi-strip">
-    <div class="kpi"><div class="kpi-lbl">Fund Return</div><div class="kpi-val" style="color:var(--amber)">&minus;1.1%</div><div class="kpi-sub">Capital guaranteed at par</div></div>
-    <div class="kpi hl"><div class="kpi-lbl">Capital Saved vs Unhedged</div><div class="kpi-val teal">R 1.94m</div><div class="kpi-sub">Carve-out avoided equity loss</div></div>
-    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">7.1×</div><div class="kpi-sub">Even with options OTM</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (no Phylax)</div><div class="kpi-val red">&minus;R 44.3m</div><div class="kpi-sub">&minus;8.9% of R500m</div></div>
-    <div class="kpi"><div class="kpi-lbl">Portfolio Loss (with Phylax)</div><div class="kpi-val plat">&minus;R 42.4m</div><div class="kpi-sub">&minus;8.5% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Fund Return (net)</div><div class="kpi-val green">+1.0%</div><div class="kpi-sub">On the R25m sleeve, after all fees incl. accrued performance fee</div></div>
+    <div class="kpi hl"><div class="kpi-lbl">Capital Saved</div><div class="kpi-val teal">R 2.22m</div><div class="kpi-sub">vs a fully invested portfolio · 0.4% of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Protection Ratio</div><div class="kpi-val gold">5.3×</div><div class="kpi-sub">Capital saved ÷ option premium paid</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (no Phylax)</div><div class="kpi-val red">−7.92%</div><div class="kpi-sub">−R 39.61m of R500m</div></div>
+    <div class="kpi"><div class="kpi-lbl">Portfolio Return (with Phylax)</div><div class="kpi-val plat">−7.48%</div><div class="kpi-sub">−R 37.39m of R500m</div></div>
   </div>
 
   <div class="compare">
     <div class="ccard bad">
       <div class="cc-lbl bad">Without Phylax</div>
-      <div class="cc-val bad">R 455.7m</div>
-      <div class="cc-delta" style="color:var(--red)">&minus;R 44.3m &nbsp;/&nbsp; &minus;8.86%</div>
+      <div class="cc-val bad">R 460.39m</div>
+      <div class="cc-delta" style="color:var(--red)">−R 39.61m &nbsp;/&nbsp; −7.92%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.0m</span></div>
-        <div class="cc-row"><span class="cc-rk">Full equity loss (−8.9%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 44.3m</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--red)">&minus;8.86%</span></div>
+        <div class="cc-row"><span class="cc-rk">Starting portfolio</span><span class="cc-rv">R 500.00m</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity price return</span><span class="cc-rv" style="color:var(--red)">−8.9%</span></div>
+        <div class="cc-row"><span class="cc-rk">Dividends (3.8% p.a. over 90d)</span><span class="cc-rv">+0.94%</span></div>
       </div>
     </div>
     <div class="ccard good">
       <div class="cc-lbl good">With Phylax (5% carve-out)</div>
-      <div class="cc-val good">R 457.6m</div>
-      <div class="cc-delta" style="color:var(--teal2)">&minus;R 42.4m &nbsp;/&nbsp; &minus;8.48%</div>
+      <div class="cc-val good">R 462.61m</div>
+      <div class="cc-delta" style="color:var(--teal2)">−R 37.39m &nbsp;/&nbsp; −7.48%</div>
       <div class="cc-rows">
-        <div class="cc-row"><span class="cc-rk">Equity book (R475m × −8.9%)</span><span class="cc-rv" style="color:var(--red)">&minus;R 42.1m</span></div>
-        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m → </span><span class="cc-rv" style="color:var(--amber)">R 24.7m</span></div>
-        <div class="cc-row"><span class="cc-rk">Options payout (expired OTM)</span><span class="cc-rv" style="color:var(--muted)">R 0</span></div>
-        <div class="cc-row"><span class="cc-rk">Portfolio return</span><span class="cc-rv" style="color:var(--teal2)">&minus;8.48%</span></div>
+        <div class="cc-row"><span class="cc-rk">Equity book R475m</span><span class="cc-rv" style="color:var(--red)">R 437.37m</span></div>
+        <div class="cc-row"><span class="cc-rk">Phylax sleeve: R25m →</span><span class="cc-rv" style="color:var(--teal2)">R 25.24m</span></div>
+        <div class="cc-row"><span class="cc-rk">Option book (mark-to-market)</span><span class="cc-rv" style="color:var(--green2)">R 498k</span></div>
       </div>
     </div>
   </div>
 
   <div class="panel">
-    <div class="sh c-gold">Option Mechanics</div>
+    <div class="sh c-gold">Where the saving comes from</div>
+    <div class="decomp">
+      <div class="mech"><div class="mech-lbl">Options, net of premium</div><div class="mech-val" style="color:var(--green2)">+R 75k</div></div>
+      <div class="mech"><div class="mech-lbl">Sleeve in cash, not equity</div><div class="mech-val" style="color:var(--teal2)">+R 2.28m</div></div>
+      <div class="mech"><div class="mech-lbl">Mgmt + service fees (incl. VAT)</div><div class="mech-val" style="color:#f07070">−R 136k</div></div>
+      <div class="mech"><div class="mech-lbl">Performance fee accrued (incl. VAT)</div><div class="mech-val" style="color:#f07070">R 0</div></div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.6">The second line is the carve-out itself: R25m held in ZARONIA-linked cash instead of equity. It is not option performance, and it would also be earned by simply holding 5% in cash. It is shown separately so the option contribution is not overstated.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Ladder bought on day one &mdash; 01 Apr 2022</div>
+    <table class="rung">
+      <thead><tr><th>Expiry</th><th>Days</th><th>Weight</th><th>Contracts</th><th>Price / contract</th><th>Strike vol (incl. skew)</th><th>Premium</th></tr></thead>
+      <tbody><tr><td>16 Jun 2022</td><td>76</td><td>20%</td><td>21</td><td>R 5k</td><td>30.5%</td><td>R 114k</td></tr><tr><td>15 Sep 2022</td><td>167</td><td>25%</td><td>13</td><td>R 11k</td><td>25.9%</td><td>R 138k</td></tr><tr><td>15 Dec 2022</td><td>258</td><td>30%</td><td>11</td><td>R 15k</td><td>24.1%</td><td>R 165k</td></tr><tr><td>16 Mar 2023</td><td>349</td><td>25%</td><td>0</td><td>R 19k</td><td>23.1%</td><td>R 0</td></tr></tbody>
+    </table>
+    <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6">Strike 63 325 (15% below 74 500). Weights follow the SAVI signal (16.0% entry vol). Budget = par-headroom R 622k × 95% deployed = R 591k; premium paid R 418k. Rungs showing 0 contracts fell below the 10-contract minimum at this sleeve size.</div>
+  </div>
+
+  <div class="panel">
+    <div class="sh c-gold">Mechanics</div>
     <div class="mech-grid">
-      <div class="mech"><div class="mech-lbl">ALSI at Entry</div><div class="mech-val">74 500 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Strike (10% OTM)</div><div class="mech-val">67 050 pts</div></div>
-      <div class="mech"><div class="mech-lbl">JIBAR</div><div class="mech-val">4.50%</div></div>
-      <div class="mech"><div class="mech-lbl">Implied Vol (entry)</div><div class="mech-val">16.0%</div></div>
-      <div class="mech"><div class="mech-lbl">Put Premium</div><div class="mech-val">228 pts = R2 282</div></div>
-      <div class="mech"><div class="mech-lbl">Option Budget</div><div class="mech-val">R 274 353</div></div>
-      <div class="mech"><div class="mech-lbl">Contracts Purchased</div><div class="mech-val">120</div></div>
-      <div class="mech"><div class="mech-lbl">Cash Core (JIBAR note)</div><div class="mech-val">R 24.73m</div></div>
-      <div class="mech"><div class="mech-lbl">ALSI at Expiry</div><div class="mech-val">67 900 pts</div></div>
-      <div class="mech"><div class="mech-lbl">Intrinsic Value</div><div class="mech-val">0 pts (OTM)</div></div>
-      <div class="mech"><div class="mech-lbl">Total Payout</div><div class="mech-val">R 0</div></div>
-      <div class="mech"><div class="mech-lbl">Fund NAV at Exit</div><div class="mech-val">R 24.73m</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at entry</div><div class="mech-val">74 500 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Strike (15% OTM)</div><div class="mech-val">63 325 pts</div></div>
+      <div class="mech"><div class="mech-lbl">Rate (JIBAR → ZARONIA −15bps)</div><div class="mech-val">5.00% → 4.85%</div></div>
+      <div class="mech"><div class="mech-lbl">Entry SAVI</div><div class="mech-val">16.0%</div></div>
+      <div class="mech"><div class="mech-lbl">Premium paid</div><div class="mech-val">R 418k</div></div>
+      <div class="mech"><div class="mech-lbl">Contracts</div><div class="mech-val">45</div></div>
+      <div class="mech"><div class="mech-lbl">ALSI at exit</div><div class="mech-val">67 900 pts</div></div>
+      <div class="mech"><div class="mech-lbl">SAVI at exit (modelled)</div><div class="mech-val">22.5%</div></div>
+      <div class="mech"><div class="mech-lbl">Option book value</div><div class="mech-val">R 498k</div></div>
+      <div class="mech"><div class="mech-lbl">of which intrinsic</div><div class="mech-val">R 0</div></div>
+      <div class="mech"><div class="mech-lbl">Cash core at exit</div><div class="mech-val">R 24.74m</div></div>
+      <div class="mech"><div class="mech-lbl">Fund NAV at exit</div><div class="mech-val">R 25.24m</div></div>
     </div>
   </div>
-  <div class="note"><strong>This is the "cost" scenario — and it is the most important one to show equity portfolio managers.</strong> The ALSI fell 8.9%, ending 850 pts above the strike. Options expired worthless. The fund returned −1.1% (just the foregone JIBAR yield on the option budget = R274k). But the portfolio was still R1.94m better off than an unhedged portfolio, because the 5% carve-out capital was not exposed to equity market decline. The maximum cost of Macro Protector in a year where nothing triggers is the JIBAR yield on the option budget — not the full allocation. This is the asymmetric cost structure that makes the strategy compelling for any equity portfolio.</div>
-  <div class="disc">Hypothetical backtest. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
+  <div class="note"><strong>How to read this:</strong> Index levels carried from the earlier page (not re-verified); entry SAVI assumed at 16%; exit vol from the central spike model; the 5% rate is approximate. The ladder is bought once and held — no rolling, no crash-harvest and no re-hedge is simulated, and the options are marked at model mid-prices, not sold. If the option book were realised at a 25% discount to mid, the fund return would be +0.5% instead of +1.0%. Skew is an assumed placeholder (not calibrated to SAFEX data). The performance fee is accrued at 20% (+VAT) of NAV above the ZARONIA hurdle; it would crystallise at the next SAFEX expiry.</div>
+  <div class="disc">Hypothetical reconstruction. The fund did not exist in this period. Past modelled performance does not guarantee future results. Phylax Capital &nbsp;·&nbsp; For professional investors only.</div>
 </div>
-
 </div><!-- /page -->
 <script>
 function showTab(id){

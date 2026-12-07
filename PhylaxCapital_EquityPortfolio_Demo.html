@@ -299,7 +299,7 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
     </div>
   </div>
   <div class="topbar-right">
-    <div class="tl">ALSI &nbsp;·&nbsp; JIBAR &nbsp;·&nbsp; SAVI Entry / Crash</div>
+    <div class="tl">ALSI &nbsp;·&nbsp; JIBAR / ZARONIA &nbsp;·&nbsp; SAVI Entry / Crash</div>
     <div class="tv" id="mkt-params">113 000 pts &nbsp;·&nbsp; 7.50% &nbsp;·&nbsp; 18.0% / 32.0%</div>
   </div>
 </div>
@@ -368,7 +368,7 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
       <div class="sl-ticks"><span class="sl-tick">60k</span><span class="sl-tick">130k</span><span class="sl-tick">200k</span></div>
     </div>
     <div class="sl-g">
-      <div class="sl-row"><span class="sl-label">JIBAR Rate</span></div>
+      <div class="sl-row"><span class="sl-label">JIBAR Rate (ZARONIA = JIBAR − 15bps)</span></div>
       <div class="sl-val" id="v-jibar">7.50%</div>
       <div class="csl-wrap" id="s-jibar" data-min="5" data-max="12" data-step="0.25" data-val="7.5" data-key="jibar" data-lbl="v-jibar">
         <div class="csl-track"><div class="csl-fill" style="width:35.71%"></div></div>
@@ -417,15 +417,15 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
     </div>
 
     <div class="divider"></div>
-    <div class="phead">Roll Strategy</div>
+    <div class="phead">Crash Timing</div>
     <div class="sl-g">
-      <div class="sl-row"><span class="sl-label">Roll at T&minus;X days before expiry</span></div>
+      <div class="sl-row"><span class="sl-label">Days from purchase to crash mark</span></div>
       <div class="sl-val" id="v-roll">45 days</div>
-      <div class="csl-wrap" id="s-roll" data-min="7" data-max="89" data-step="1" data-val="45" data-key="roll" data-lbl="v-roll">
-        <div class="csl-track"><div class="csl-fill" style="width:46.34%"></div></div>
-        <div class="csl-thumb" style="left:46.34%"></div>
+      <div class="csl-wrap" id="s-roll" data-min="0" data-max="270" data-step="1" data-val="45" data-key="roll" data-lbl="v-roll">
+        <div class="csl-track"><div class="csl-fill" style="width:16.67%"></div></div>
+        <div class="csl-thumb" style="left:16.67%"></div>
       </div>
-      <div class="sl-ticks"><span class="sl-tick">T&minus;7</span><span class="sl-tick">T&minus;45</span><span class="sl-tick">T&minus;89</span></div>
+      <div class="sl-ticks"><span class="sl-tick">0</span><span class="sl-tick">135</span><span class="sl-tick">270</span></div>
     </div>
     <div class="cliff-box" id="cliff-box">
       <div class="cliff-label" id="cliff-label">Theta Cliff</div>
@@ -436,11 +436,11 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
       </div>
     </div>
     <div class="fee-box" id="fee-box">
-      <div class="fee-title">Fee Structure (quarterly)</div>
-      <div class="fee-row"><span>CAEP (R35k/mo + 20bps)</span><span id="fee-caep">—</span></div>
-      <div class="fee-row"><span>Prescient (20bps, min R18k/mo)</span><span id="fee-pres">—</span></div>
+      <div class="fee-title">Fee Structure (current)</div>
+      <div class="fee-row"><span>Management fee (1.5% + VAT)</span><span id="fee-caep">—</span></div>
+      <div class="fee-row"><span>Service fee (0.4% + VAT)</span><span id="fee-pres">—</span></div>
       <div class="fee-row"><span>Management (1.0% p.a.)</span><span id="fee-mgmt">—</span></div>
-      <div class="fee-row"><span>Performance fee (20% above JIBAR)</span><span id="fee-perf">—</span></div>
+      <div class="fee-row"><span>Performance fee (20% + VAT over ZARONIA)</span><span id="fee-perf">—</span></div>
       <div class="fee-total"><span>Net TER (ann.)</span><span id="fee-ter">—</span></div>
     </div>
   </div>
@@ -517,7 +517,7 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
     </div>
 
     <div class="disc">
-      ALSI entry <span id="disc-alsi">113 000</span> pts · Strike 10% OTM · Options purchased at SAVI entry vol; payout priced at SAVI crash vol (auto: convex formula calibrated to SA historical events). Roll T&minus;<span id="disc-roll">45</span> days · Fees: Prescient platform, CAEP Cat2A, 1% p.a. management, 20% performance above JIBAR hurdle. For professional investors only.
+      ALSI entry <span id="disc-alsi">113 000</span> pts · Strike 15% OTM · Black-76 pricing with an assumed (placeholder) skew · SAVI-weighted four-rung ladder bought at entry vol; marked at crash vol (auto: multiplicative spike model calibrated to 2020). Crash marked <span id="disc-roll">45</span> days after purchase · Fees: management 1.5% + service 0.4% (+VAT), 20% (+VAT) performance fee over the ZARONIA hurdle. Hypothetical, mid-market marks, no rolling or harvesting. For professional investors only.
     </div>
   </div>
 </div>
@@ -544,7 +544,7 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
     </div>
     <div class="hist-stat">
       <div class="hist-stat-val">−33%</div>
-      <div class="hist-stat-lbl">COVID Mar 2020: 33% intra-quarter drop</div>
+      <div class="hist-stat-lbl">COVID 2020: 35.7% peak-to-trough (17 Jan → 19 Mar)</div>
     </div>
   </div>
   <div class="hist-presets">
@@ -624,8 +624,16 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
         <span style="color:var(--plat2);font-weight:600">Scale-invariant</span> — At higher ALSI levels fewer contracts are bought at higher prices; at lower levels more contracts at lower prices. The rand payout is the same regardless of absolute ALSI level. Use the <em>Analysis</em> tab to model a specific ALSI entry point.
       </div>
     </div>
+    <div class="sl-g">
+      <div class="sl-row"><span class="sl-label">Entry SAVI (before the crash)</span></div>
+      <div class="sl-val" id="cv-iv">18.0%</div>
+      <div class="csl-wrap" id="cs-iv" data-min="10" data-max="45" data-step="0.5" data-val="18" data-key="c_iv" data-lbl="cv-iv" data-ce="1">
+        <div class="csl-track"><div class="csl-fill" style="width:22.86%"></div></div>
+        <div class="csl-thumb" style="left:22.86%"></div>
+      </div>
+    </div>
     <div class="sl-g" style="margin-bottom:0">
-      <div class="sl-row"><span class="sl-label">JIBAR (for fees &amp; options)</span></div>
+      <div class="sl-row"><span class="sl-label">JIBAR (ZARONIA = JIBAR − 15bps; for carry &amp; options)</span></div>
       <div class="sl-val" id="cv-jibar">7.50%</div>
       <div class="csl-wrap" id="cs-jibar" data-min="4" data-max="12" data-step="0.25" data-val="7.5" data-key="c_jibar" data-lbl="cv-jibar" data-ce="1">
         <div class="csl-track"><div class="csl-fill" style="width:43.75%"></div></div>
@@ -638,7 +646,7 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
         <span class="toggle-lbl">Include All Fees</span>
       </div>
       <div style="font-size:8.5px;color:var(--muted);line-height:1.5">
-        Fees: CAEP R35k/mo + 20bps · Prescient 20bps · 1% mgmt p.a. · 20% performance fee above JIBAR hurdle (deducted from crash windfall). TER deducted from NAV annually.
+        Fees: management 1.5% + service 0.4% (+15% VAT) and a 20% (+VAT) performance fee over the ZARONIA hurdle, charged on crash windfalls. In quiet years the carry is assumed to fund the option premium and fees, so the sleeve holds near par.
       </div>
     </div>
   </div>
@@ -646,55 +654,25 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
   <!-- RIGHT: CE RESULTS -->
   <div>
     <div class="ce-chart-wrap">
-      <div class="sh gc" id="ce-chart-title">Portfolio Compounding Simulation</div>
+      <div class="sh rc">Maximum Drawdown by Crash Scenario</div>
       <div class="chart-svg-box">
-        <svg id="ce-chart" viewBox="0 0 800 280"
+        <svg id="dd-chart" viewBox="0 0 800 240"
           style="width:100%;display:block;overflow:visible"></svg>
       </div>
       <div class="legend">
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#e84040"></div>
+          <span>Unhedged — full market loss absorbed</span>
+        </div>
         <div class="leg-item">
           <div class="leg-dot" style="background:#e8c870"></div>
-          <span>Hedged portfolio (with Phylax)</span>
+          <span>Hedged with Phylax — loss cushioned by put payout</span>
         </div>
-        <div class="leg-item">
-          <div class="leg-dot" style="background:#4a6878"></div>
-          <span>Unhedged baseline (drawn on top when equal)</span>
-        </div>
-        <div class="leg-item">
-          <div class="leg-dot" style="background:#e84040;border-radius:50%;width:8px;height:8px"></div>
-          <span>Crash event (unhedged)</span>
-        </div>
-        <div class="leg-item">
-          <div class="leg-dot" style="background:#e8c870;border-radius:50%;width:8px;height:8px"></div>
-          <span>Crash event (hedged — redeployment day+1)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="ce-chart-wrap" id="ce-alpha-wrap">
-      <div class="sh gc" id="ce-alpha-title">Alpha Gained Over Time</div>
-      <div class="chart-svg-box">
-        <svg id="ce-alpha-chart" viewBox="0 0 800 140"
-          style="width:100%;display:block;overflow:visible"></svg>
-      </div>
-      <div class="legend">
         <div class="leg-item">
           <div class="leg-dot" style="background:#60e8a0"></div>
-          <span>Hedge ahead of unhedged</span>
-        </div>
-        <div class="leg-item">
-          <div class="leg-dot" style="background:#ff6060"></div>
-          <span>Hedge behind unhedged</span>
-        </div>
-        <div class="leg-item">
-          <div class="leg-dot" style="background:#e8c870;border-radius:50%;width:8px;height:8px"></div>
-          <span>Crash event (redeployment day+1)</span>
+          <span>Protection provided (percentage points)</span>
         </div>
       </div>
-    </div>
-
-    <div class="note-box" id="ce-note">
-      <strong>Redeployment mechanics:</strong> On crash day+1, the entire Phylax sleeve is liquidated and redeployed into crashed equities at the lower price. The portfolio is <strong style="color:var(--amber)">unprotected for ~90 days</strong>. At the next quarterly option roll, the PM restocks Phylax to the same % of current portfolio value and re-enters the put ladder. Fees modelled annually; the 90-day unprotected window is not fee-adjusted.
     </div>
 
     <div class="ms-wrap">
@@ -716,7 +694,7 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
       </div>
     </div>
     <div class="disc" style="margin-top:12px">
-      Simulation assumes fixed equity growth in non-crash years. At each crash: full Phylax sleeve redeployed at crashed prices on day+1; portfolio unprotected for ~90 days; Phylax restocked to target % at next quarterly roll. Fees modelled annually; TER and performance fees deducted when toggle is on. Past modelled performance does not guarantee future results. For professional investors only.
+      Simulation assumes fixed equity growth in non-crash years. At each crash: full Phylax sleeve redeployed at crashed prices on day+1; Phylax sleeve is zero for ~1 month; Phylax restocked to target % one month after the event. Quiet years: the sleeve is assumed to finish at about par (carry funds premium and fees). Crash years: ladder marked with Black-76 + assumed skew, fees and performance fee deducted when the toggle is on. Past modelled performance does not guarantee future results. For professional investors only.
     </div>
   </div>
 </div>
@@ -750,16 +728,20 @@ tr:hover td{background:rgba(0,196,212,.07);cursor:pointer}
 <script>
 // ══════════════════════════════════════════════════════════
 // CONSTANTS
-var OTM   = 0.10;
-var T_BUY = 90/365;
+var OTM   = 0.15;          // 15% OTM strikes (current strategy)
 var MULT  = 10;
-var RESTOCK_DAYS = 90; // one quarterly roll cycle
 var SENS_DROPS = [5,8,10,12,15,20,25,30,35,40,50,60];
+// Current strategy constants (mirror dashboard v52 / suite engine)
+var SKEW_SLOPE=0.40, SKEW_MAX_UPLIFT=0.15;         // assumed skew placeholder, not SAFEX-calibrated
+var VOL_A=4.146, VOL_B=5.151, VOL_CAP=1.50;        // multiplicative vol-spike model (2020 calibration)
+var MGMT=0.015, SVC=0.004, PERF=0.20, VAT=0.15;
+var F_INCL=(MGMT+SVC)*(1+VAT), PERF_INCL=PERF*(1+VAT);
+var ZSPREAD=-0.0015, DEPLOY=0.95, MIN_CONTRACTS=10;
 
 // STATE
 var ST = { port:500, alloc:5, drop:20, jibar:7.5, dY:3.8, iv:18, iv_crash:32, iv_crash_auto:true, roll:45, alsi:113000 };
 var CE = { c_port:500, c_alloc:5, c_crash:30, c_freq:7, c_period:25,
-           c_growth:12, c_jibar:7.5, c_alsi:113000 };
+           c_growth:12, c_jibar:7.5, c_alsi:113000, c_iv:18 };
 var fees_on = true;
 
 // ══════════════════════════════════════════════════════════
@@ -771,103 +753,91 @@ function normCDF(x){
   var p=d*t*(0.3193815+t*(-0.3565638+t*(1.7814779+t*(-1.821256+t*1.3302744))));
   return x>=0?1-p:p;
 }
-function bsPut(S,K,r,sigma,T,q){
-  if(T<=0||S<=0||sigma<=0)return Math.max(0,K-S);
-  var d1=(Math.log(S/K)+(r-q+0.5*sigma*sigma)*T)/(sigma*Math.sqrt(T));
-  var d2=d1-sigma*Math.sqrt(T);
-  return K*Math.exp(-r*T)*normCDF(-d2)-S*Math.exp(-q*T)*normCDF(-d1);
+function skewVol(atm,F,K,T){
+  if(!(atm>0)||!(T>0)||!(F>0)||!(K>0)) return atm;
+  var x=-Math.log(K/F); if(x<=0) return atm;
+  var up=SKEW_SLOPE*x/Math.sqrt(T); if(up>SKEW_MAX_UPLIFT) up=SKEW_MAX_UPLIFT;
+  return atm+up;
 }
-function cliffDaysRemaining(S,K,r,sigma,T_days,q,threshold){
-  threshold=threshold||0.005;
-  for(var d=T_days;d>=2;d--){
-    var p1=bsPut(S,K,r,sigma,d/365,q);
-    var p0=bsPut(S,K,r,sigma,(d-1)/365,q);
-    if(p1<=0)continue;
-    if((p1-p0)/p1>threshold) return d;
+// Black-76 put on the index future, with assumed skew. Returns {p, R, iv}
+function b76(S,K,r,q,atm,T){
+  if(T<=0){var p0=Math.max(K-S,0);return {p:p0,R:p0*MULT,iv:atm};}
+  var F=S*Math.exp((r-q)*T), iv=skewVol(atm,F,K,T), sq=Math.sqrt(T);
+  var d1=(Math.log(F/K)+0.5*iv*iv*T)/(iv*sq), d2=d1-iv*sq;
+  var p=Math.exp(-r*T)*(K*normCDF(-d2)-F*normCDF(-d1));
+  return {p:p,R:Math.max(0,p*MULT),iv:iv};
+}
+function calcCrashVol(iv, x){ return Math.min(iv*(1+VOL_A*x+VOL_B*x*x),VOL_CAP); }
+function saviPcts(iv){ var s=iv*100; return s<18?[20,25,30,25]:s<25?[40,35,15,10]:s<32?[55,30,10,5]:[70,20,10,0]; }
+function headroom(par,z){ return (par*(1+z)-F_INCL*par-par)/(1+z+F_INCL); }   // fresh book, T = 1 year
+function thirdThu(y,m){ var d=new Date(Date.UTC(y,m-1,1)); var off=(4-d.getUTCDay()+7)%7; return Date.UTC(y,m-1,1+off+14); }
+// Days from today to the next four SAFEX quarterly expiries that are at least 45 days away
+function rungDaysFromToday(){
+  var now=new Date(), t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()), out=[], y=now.getFullYear();
+  while(out.length<4){
+    [3,6,9,12].forEach(function(m){ if(out.length<4){ var d=Math.round((thirdThu(y,m)-t0)/86400000); if(d>=45) out.push(d); } });
+    y++;
   }
-  return 1;
+  return out;
+}
+// One static ladder bought at S0 and marked 'days' later after a fall of x (as a fraction)
+function eventCore(o){
+  var z=o.r+ZSPREAD, H=headroom(o.par,z)*DEPLOY, pcts=saviPcts(o.iv0), K=Math.round(o.S0*(1-OTM));
+  var rungs=[], prem=0, n_tot=0;
+  for(var i=0;i<4;i++){
+    var T=o.rungDays[i]/365, pr=b76(o.S0,K,o.r,o.q,o.iv0,T);
+    var n=pr.R>0?Math.floor(H*pcts[i]/100/pr.R):0; if(n<MIN_CONTRACTS) n=0;
+    rungs.push({days:o.rungDays[i],pct:pcts[i],n:n,priceR:pr.R,iv:pr.iv,cost:n*pr.R});
+    prem+=n*pr.R; n_tot+=n;
+  }
+  var S1=o.S0*(1-o.x), iv1=(o.ivC!=null)?o.ivC:calcCrashVol(o.iv0,o.x), opt=0, intr=0;
+  rungs.forEach(function(rg){
+    if(rg.n===0) return;
+    var T1=Math.max(0,(rg.days-o.days)/365);
+    opt+=b76(S1,K,o.r,o.q,iv1,T1).R*rg.n; intr+=Math.max(0,K-S1)*MULT*rg.n;
+  });
+  var c=(o.par-prem)*(1+z*o.days/365);
+  var fees=o.feesOn?F_INCL*((o.par+c+opt)/2)*o.days/365:0;
+  var cashEnd=c-fees, navPre=cashEnd+opt, hurdle=o.par*(1+z*o.days/365);
+  var perf=o.feesOn?PERF_INCL*Math.max(0,navPre-Math.max(hurdle,o.par)):0;
+  return {z:z,H:H,K:K,rungs:rungs,prem:prem,n:n_tot,S1:S1,iv1:iv1,opt:opt,intr:intr,cash:c,fees:fees,cashEnd:cashEnd,perf:perf,nav:navPre-perf};
 }
 
 // ══════════════════════════════════════════════════════════
-// FEES (single-event analysis)
-function calcFeesQ(phylax_nav, jibar, gross_payout, opt_budget){
-  var caep_fix = 35000*3;
-  var caep_var = phylax_nav*0.002/4;
-  var pres = Math.max(18000*3, phylax_nav*0.002/4);
-  var mgmt = phylax_nav*0.01/4;
-  var ops_total = caep_fix+caep_var+pres+mgmt;
-  var perf = Math.max(0, gross_payout - opt_budget) * 0.20;
-  var ter_ann = (ops_total*4)/phylax_nav;
-  return { caep:caep_fix+caep_var, pres:pres, mgmt:mgmt, perf:perf,
-           ops_total:ops_total, total:ops_total+perf, ter_ann:ter_ann };
-}
-
-// ══════════════════════════════════════════════════════════
-// MAIN SINGLE-EVENT CALCULATION
-// Convex vol spike formula calibrated to SA historical events:
-// GFC -38% → SAVI ~55 (+35); COVID -33% → SAVI ~65 (+49); EM -20% → SAVI ~35 (+17)
-// Formula: crash_vol = entry_vol + crash*1.2 + crash^2*0.8  (both as decimals)
-function calcCrashVol(iv_entry, drop_frac){
-  return iv_entry + drop_frac*1.2 + drop_frac*drop_frac*0.8;
-}
-
+// MAIN SINGLE-EVENT CALCULATION (static ladder bought at entry, marked at the event)
 function calcEvent(p){
   var r_rate=p.jibar/100, sigma=p.iv/100, q=p.dY/100;
   var port=p.port*1e6, alloc=p.alloc/100;
   var phyNAV=port*alloc, eqBook=port-phyNAV;
-  var drop=p.drop/100, T_roll=p.roll/365;
-
-  // SAVI at crash: auto (convex formula) or manual override
-  var sigma_roll = p.iv_crash_auto
-    ? calcCrashVol(sigma, drop)
-    : p.iv_crash/100;
-
+  var drop=p.drop/100, days=Math.max(1,Math.round(p.roll));
+  var eq_ret=-drop+q*days/365;
+  var wo=port*(1+eq_ret);
+  var zero={fees:{caep:0,pres:0,mgmt:0,perf:0,ops_total:0,total:0,ter_ann:0}};
   if(alloc===0){
-    var wo=port*(1-drop);
-    return {
-      port,alloc,phyNAV:0,eqBook:port,cashCore:0,optBudget:0,K:0,
-      putEntry:0,contracts:0,S_roll:p.alsi*(1-drop),sigma_roll:sigma_roll,putRoll:0,
-      grossPayout:0,fees:{caep:0,pres:0,mgmt:0,perf:0,ops_total:0,total:0,ter_ann:0},
-      netPayout:0,netFundNAV:0,
-      wo,eqAfter:wo,withGross:wo,withNet:wo,
-      saved_gross:0,saved_net:0,annCost:0,
-      fundRtn_gross:0,fundRtn_net:0,
-      portRtn_wo:-drop*100,portRtn_with_gross:-drop*100,portRtn_with_net:-drop*100,
-      ratio_gross:0,ratio_net:0,
-    };
+    return Object.assign({
+      port:port,alloc:alloc,phyNAV:0,eqBook:port,cashCore:0,optBudget:0,K:0,
+      putEntry:0,contracts:0,S_roll:p.alsi*(1-drop),sigma_roll:p.iv_crash_auto?calcCrashVol(sigma,drop):p.iv_crash/100,putRoll:0,
+      grossPayout:0,netPayout:0,netFundNAV:0,wo:wo,eqAfter:wo,withGross:wo,withNet:wo,
+      saved_gross:0,saved_net:0,annCost:0,fundRtn_gross:0,fundRtn_net:0,
+      portRtn_wo:(wo-port)/port*100,portRtn_with_gross:(wo-port)/port*100,portRtn_with_net:(wo-port)/port*100,
+      ratio_gross:0,ratio_net:0,core:null},zero);
   }
-
-  var cashCore = phyNAV/(1+r_rate*T_BUY);
-  var optBudget = phyNAV-cashCore;
-  var S_entry = p.alsi;
-  var K = Math.round(S_entry*(1-OTM));
-  var putEntry = bsPut(S_entry, K, r_rate, sigma, T_BUY, q);
-  var contracts = putEntry>0 ? Math.floor(optBudget/(putEntry*MULT)) : 0;
-  var S_roll = S_entry*(1-drop);
-  var putRoll = bsPut(S_roll, K, r_rate, sigma_roll, Math.max(T_roll,1/365), q);
-  var grossPayout = putRoll*MULT*contracts;
-  var fees = calcFeesQ(phyNAV, r_rate, grossPayout, optBudget);
-  var netPayout = grossPayout - fees.perf;
-  var netFundNAV = cashCore + netPayout - fees.ops_total;
-  var wo = port*(1-drop);
-  var eqAfter = eqBook*(1-drop);
-  var withGross = eqAfter + cashCore + grossPayout;
-  var withNet   = eqAfter + netFundNAV;
-  var saved_gross = withGross-wo, saved_net = withNet-wo;
-  var annCost = optBudget*4;
-
+  var ev=eventCore({S0:p.alsi,iv0:sigma,r:r_rate,q:q,par:phyNAV,x:drop,days:days,
+                    ivC:p.iv_crash_auto?null:p.iv_crash/100,rungDays:rungDaysFromToday(),feesOn:fees_on});
+  var mg=ev.fees*MGMT/(MGMT+SVC), sv=ev.fees-mg;
+  var eqAfter=eqBook*(1+eq_ret);
+  var withGross=eqAfter+ev.cash+ev.opt, withNet=eqAfter+ev.nav;
+  var saved_gross=withGross-wo, saved_net=withNet-wo;
+  var avgPut=ev.n>0?ev.prem/ev.n/MULT:0, rollPut=ev.n>0?ev.opt/ev.n/MULT:0;
   return {
-    port,alloc,phyNAV,eqBook,cashCore,optBudget,K,
-    putEntry,contracts,S_roll,sigma_roll,putRoll,
-    grossPayout,fees,netPayout,netFundNAV,
-    wo,eqAfter,withGross,withNet,saved_gross,saved_net,annCost,
-    fundRtn_gross:(cashCore+grossPayout-phyNAV)/phyNAV*100,
-    fundRtn_net:(netFundNAV-phyNAV)/phyNAV*100,
-    portRtn_wo:-drop*100,
-    portRtn_with_gross:(withGross-port)/port*100,
-    portRtn_with_net:(withNet-port)/port*100,
-    ratio_gross:annCost>0?saved_gross/annCost:0,
-    ratio_net:annCost>0?saved_net/annCost:0,
+    port:port,alloc:alloc,phyNAV:phyNAV,eqBook:eqBook,cashCore:ev.cash,optBudget:ev.prem,K:ev.K,
+    putEntry:avgPut,contracts:ev.n,S_roll:ev.S1,sigma_roll:ev.iv1,putRoll:rollPut,
+    grossPayout:ev.opt,fees:{caep:mg,pres:sv,mgmt:0,perf:ev.perf,ops_total:ev.fees,total:ev.fees+ev.perf,ter_ann:fees_on?F_INCL:0},
+    netPayout:ev.opt-ev.perf,netFundNAV:ev.nav,
+    wo:wo,eqAfter:eqAfter,withGross:withGross,withNet:withNet,saved_gross:saved_gross,saved_net:saved_net,annCost:ev.prem,
+    fundRtn_gross:(ev.cash+ev.opt-phyNAV)/phyNAV*100,fundRtn_net:(ev.nav-phyNAV)/phyNAV*100,
+    portRtn_wo:(wo-port)/port*100,portRtn_with_gross:(withGross-port)/port*100,portRtn_with_net:(withNet-port)/port*100,
+    ratio_gross:ev.prem>0?saved_gross/ev.prem:0,ratio_net:ev.prem>0?saved_net/ev.prem:0,core:ev
   };
 }
 
@@ -958,38 +928,26 @@ function update(){
     }
   }
   set('disc-roll',      p.roll);
-  set('fee-caep',  fR(r.fees.caep)+'/qtr');
-  set('fee-pres',  fR(r.fees.pres)+'/qtr');
-  set('fee-mgmt',  fR(r.fees.mgmt)+'/qtr');
-  set('fee-perf',  fR(r.fees.perf)+' (this event)');
+  set('fee-caep',  fR(r.fees.caep)+' (this event)');
+  set('fee-pres',  fR(r.fees.pres)+' (this event)');
+  set('fee-mgmt',  (r.fees.ter_ann*100).toFixed(3)+'% p.a. incl. VAT');
+  set('fee-perf',  fR(r.fees.perf)+' (this event, accrued)');
   set('fee-ter',   (r.fees.ter_ann*100).toFixed(2)+'% p.a.');
   var iv_sale2 = p.iv_crash_auto ? calcCrashVol(p.iv/100, p.drop/100)*100 : p.iv_crash;
-  set('mkt-params', Math.round(p.alsi).toLocaleString('en-ZA')+' pts  ·  JIBAR '+p.jibar.toFixed(2)+'%  ·  SAVI '+p.iv.toFixed(1)+'%/'+iv_sale2.toFixed(1)+'%');
+  set('mkt-params', Math.round(p.alsi).toLocaleString('en-ZA')+' pts  ·  JIBAR '+p.jibar.toFixed(2)+'% / ZARONIA '+(p.jibar-0.15).toFixed(2)+'%  ·  SAVI '+p.iv.toFixed(1)+'%/'+iv_sale2.toFixed(1)+'%');
   set('disc-alsi', Math.round(p.alsi).toLocaleString('en-ZA'));
 
-  // Theta cliff
-  if(p.alloc>0){
-    var K2=Math.round(p.alsi*(1-OTM));
-    var cliff=cliffDaysRemaining(p.alsi,K2,p.jibar/100,p.iv/100,90,p.dY/100,0.005);
-    var roll=p.roll;
-    var cf=document.getElementById('cliff-fill'),cm=document.getElementById('cliff-marker');
-    var cl=document.getElementById('cliff-label'),ct=document.getElementById('cliff-text');
-    var cb=document.getElementById('cliff-box');
-    cm.style.left=sp(cliff,7,89)+'%';
-    var rp=sp(roll,7,89)+'%';
-    if(roll>=cliff){
-      cl.className='cliff-label cliff-safe';
-      ct.innerHTML='Rolling at T&minus;'+roll+' days &nbsp;<strong style="color:var(--green2)">&#10003; Before cliff (T&minus;'+cliff+')</strong>';
-      cf.style.width=rp;cf.style.background='var(--green2)';cb.style.borderColor='rgba(64,200,128,.3)';
-    } else if(roll>=cliff-10){
-      cl.className='cliff-label cliff-warn';
-      ct.innerHTML='Rolling at T&minus;'+roll+' days &nbsp;<strong style="color:var(--amber)">&#9888; Approaching cliff (T&minus;'+cliff+')</strong>';
-      cf.style.width=rp;cf.style.background='var(--amber)';cb.style.borderColor='rgba(232,160,32,.3)';
-    } else {
-      cl.className='cliff-label cliff-danger';
-      ct.innerHTML='Rolling at T&minus;'+roll+' days &nbsp;<strong style="color:var(--red2)">&#9888; PAST CLIFF (T&minus;'+cliff+')</strong>';
-      cf.style.width=rp;cf.style.background='var(--red2)';cb.style.borderColor='rgba(232,64,64,.3)';
-    }
+  // Ladder summary (replaces the old single-tranche theta-cliff display)
+  if(p.alloc>0 && r.core){
+    var ct=document.getElementById('cliff-text'), cl=document.getElementById('cliff-label');
+    var cb=document.getElementById('cliff-box'), cf=document.getElementById('cliff-fill'), cm=document.getElementById('cliff-marker');
+    cl.className='cliff-label cliff-safe'; cl.textContent='Put ladder bought at entry — strike '+Math.round(r.K).toLocaleString('en-ZA')+' (15% OTM)';
+    var rows=r.core.rungs.map(function(g){
+      return '<div style="display:flex;justify-content:space-between;font-size:10px;padding:2px 0"><span>T+'+g.days+'d &middot; '+g.pct+'%</span><span>'+g.n+' contracts &middot; R '+Math.round(g.priceR).toLocaleString('en-ZA')+' each</span></div>';
+    }).join('');
+    ct.innerHTML=rows+'<div style="font-size:9px;color:var(--muted);margin-top:6px">Rungs below '+MIN_CONTRACTS+' contracts are not traded. Crash is marked '+p.roll+' days after purchase; rungs that have already expired are valued at intrinsic.</div>';
+    if(cf) cf.parentNode.style.display='none';
+    if(cm) cm.style.display='none';
   }
   buildSens();
 }
@@ -1024,7 +982,7 @@ function buildSens(){
 //   Crash      : occurs in month 6 of the crash year (mid-year)
 //                Equity crashes; full Phylax sleeve liquidated and redeployed
 //                at crashed prices on day+1. phy=0 for 3 months.
-//   Restock    : exactly 3 months (90 days / next quarterly roll) after crash,
+//   Restock    : exactly 1 month after the crash,
 //                phy restocked to alloc% of current total.
 //   Buying dip : redeployed capital compounds at monthly growth rate for the
 //                remaining ~6 months of the year before the annual sample point.
@@ -1035,17 +993,16 @@ function runSimulation(){
   var p=CE, port=p.c_port*1e6, alloc=p.c_alloc/100;
   var crash=p.c_crash/100, freq=p.c_freq;
   var growth=p.c_growth/100, jibar=p.c_jibar/100;
-  var q_div=0.038, iv=0.18, T_roll=45/365;
+  var q_div=0.038, iv=CE.c_iv/100;
   var ALSI_BASE=p.c_alsi, horizon=p.c_period;
   var MONTHS=horizon*12;
   var freq_r=Math.max(1,Math.round(freq));
 
   // Monthly rates
   var mGrowth=Math.pow(1+growth,1/12)-1;
-  var ops_ann=fees_on?0.014:0;
-  var jibar_off=fees_on?Math.max(0,jibar-0.06)*0.15:0;
-  var phy_drag_ann=Math.max(0,ops_ann-jibar_off);
-  var mDrag=-(1-Math.pow(1-phy_drag_ann,1/12)); // monthly drag rate (negative return)
+  // Par-headroom design: in a quiet year the carry on the cash core pays the option premium and the fees,
+  // so the sleeve is assumed to finish a quiet year at about par (monthly drift 0). Perf fee only on windfalls.
+  var mDrag=0;
 
   // ── UNHEDGED: monthly, crash at month 6 of crash year ─────────────────
   var unh_m=[port];
@@ -1077,9 +1034,8 @@ function runSimulation(){
     }
     var unh=[port],hed=[port];
     for(var yr=1;yr<=horizon;yr++){unh.push(unh_m[yr*12]);hed.push(hed_nc[yr*12]);}
-    drawCEChart(unh,hed,freq,port,horizon);
+    drawDrawdownChart();
     buildMilestoneTable(unh,hed,port,horizon);
-    drawAlphaChart(unh,hed,freq,port,horizon);
     return;
   }
 
@@ -1099,33 +1055,17 @@ function runSimulation(){
     if(is_crash_m){
       // ── CRASH MONTH ──────────────────────────────────────────────────
       // Option mechanics on the Phylax sleeve
-      var K=Math.round(alsi_now*0.90); // 10% OTM strike
-      // Convex vol spike: calibrated to SA historical SAVI spikes
-      var sigma_spike=calcCrashVol(iv, crash);
-      var cashCore_q=phy/(1+jibar*T_BUY);
-      var optBudget_q=phy-cashCore_q;
-      var putEntry=bsPut(alsi_now,K,jibar,iv,T_BUY,q_div);
-      var contracts=putEntry>0?Math.floor(optBudget_q/(putEntry*MULT)):0;
-      var S_crashed=alsi_now*(1-crash);
-      var putRoll_v=bsPut(S_crashed,K,jibar,sigma_spike,T_roll,q_div);
-      var grossPay=putRoll_v*MULT*contracts;
-
-      var perf_fee=0, ops_fee_q=0;
-      if(fees_on){
-        perf_fee=Math.max(0,grossPay-optBudget_q)*0.20;
-        var caep_q=35000*3+phy*0.002/4;
-        var pres_q=Math.max(18000*3,phy*0.002/4);
-        var mgmt_q=phy*0.01/4;
-        ops_fee_q=caep_q+pres_q+mgmt_q;
-      }
-      var netPay=grossPay-perf_fee;
-      var phylax_end=Math.max(0,cashCore_q+netPay-(fees_on?ops_fee_q:0));
+      // Current strategy: SAVI-weighted four-rung ladder at 15% OTM bought ~45 days before the crash
+      // (rungs at 3/6/9/12 months from purchase), marked at the crash with the multiplicative vol-spike model.
+      var evc=eventCore({S0:alsi_now,iv0:iv,r:jibar,q:q_div,par:phy,x:crash,days:45,ivC:null,
+                         rungDays:[91,182,273,365],feesOn:fees_on});
+      var phylax_end=Math.max(0,evc.nav);
 
       // Full phy liquidated; payout + crashed equity redeployed on day+1
       var eq_crashed=eq*(1-crash);
       eq=eq_crashed+phylax_end; // all in equity at crashed prices
       phy=0;
-      restock_cdown=3; // restock at next quarterly roll in 3 months
+      restock_cdown=1; // restock one month after the event
 
     } else {
       // ── NORMAL MONTH ─────────────────────────────────────────────────
@@ -1159,81 +1099,112 @@ function runSimulation(){
     hed.push(hed_m[yr*12]);
   }
 
-  drawCEChart(unh,hed,freq,port,horizon);
+  drawDrawdownChart();
   buildMilestoneTable(unh,hed,port,horizon);
-  drawAlphaChart(unh,hed,freq,port,horizon);
 }
 
-function drawCEChart(unh,hed,freq,port,horizon){
-  var svg=document.getElementById('ce-chart');
+function drawDrawdownChart(){
+  var svg=document.getElementById('dd-chart');
   if(!svg)return;
-  var W=800,H=280,PL=65,PR=20,PT=15,PB=35;
-  var cw=W-PL-PR, ch=H-PT-PB, N=horizon;
 
-  var all=[].concat(unh.slice(0,N+1),hed.slice(0,N+1));
-  var minV=Math.min.apply(null,all)*0.92;
-  var maxV=Math.max.apply(null,all)*1.06;
-  var rng=maxV-minV;
-  if(!rng||isNaN(rng)||rng<=0){svg.innerHTML='';return;}
+  var crash=CE.c_crash/100;
+  if(!crash||crash<=0){svg.innerHTML='';return;}
 
-  function gx(i){return PL+(i/N)*cw;}
-  function gy(v){return PT+ch-((v-minV)/rng)*ch;}
+  // Five allocation levels — X axis is the variable the manager controls
+  var ALLOCS=[2.5, 5, 7.5, 10, 15];
+  var jibar=CE.c_jibar/100;
+  var alsi=CE.c_alsi||113000;
+  var q_div=0.038, iv=CE.c_iv/100;
 
-  // Build full SVG content as one string — never use innerHTML+=
+  var bars=ALLOCS.map(function(ap){
+    var alloc=ap/100;
+    var phy=alloc, eq=1-alloc;
+    var parR=alloc*CE.c_port*1e6;
+    var evc=eventCore({S0:alsi,iv0:iv,r:jibar,q:q_div,par:parR,x:crash,days:45,ivC:null,
+                       rungDays:[91,182,273,365],feesOn:fees_on});
+    var phylax_end=Math.max(0,evc.nav)/(CE.c_port*1e6);
+    var post_crash=eq*(1-crash)+phylax_end;
+    var hed_dd=Math.max(0,1-post_crash);
+    return {
+      alloc:ap,
+      unh_dd:crash,
+      hed_dd:hed_dd,
+      protection:crash-hed_dd,
+      absorbed:crash>0?(crash-hed_dd)/crash*100:0
+    };
+  });
+
+  // ── SVG layout ───────────────────────────────────────────────────────
+  var W=800, H=240, PL=58, PR=20, PT=18, PB=62;
+  var cw=W-PL-PR, ch=H-PT-PB;
+  var maxDD=Math.min(0.50, crash*1.25); // Y axis scales to crash severity
+  var nB=bars.length;
+  var groupW=cw/nB;
+  var barW=groupW*0.22;
+  var gap=groupW*0.08;
+
+  function gx(i,side){ // side 0=unhedged, 1=hedged
+    var cx=PL+i*groupW+groupW/2;
+    return side===0?cx-barW/2-gap/2:cx+gap/2;
+  }
+  function gh(dd){ return Math.max(1,(dd/maxDD)*ch); }  // bar height in px
+
   var s='';
 
-  // Grid lines + Y labels
-  for(var gi=0;gi<=4;gi++){
-    var gv=minV+(rng/4)*gi, gyp=gy(gv);
-    s+='<line x1="'+PL+'" y1="'+gyp+'" x2="'+(PL+cw)+'" y2="'+gyp+'" stroke="rgba(184,200,212,.06)" stroke-width="1"/>';
-    var lab=gv>=1e9?'R'+(gv/1e9).toFixed(1)+'bn':gv>=1e6?'R'+(gv/1e6).toFixed(0)+'m':'R'+(gv/1e3).toFixed(0)+'k';
-    s+='<text x="'+(PL-5)+'" y="'+(gyp+4)+'" font-family="DM Mono,monospace" font-size="9" fill="#4a6878" text-anchor="end">'+lab+'</text>';
+  // Zero baseline
+  s+='<line x1="'+PL+'" y1="'+PT+'" x2="'+(PL+cw)+'" y2="'+PT+'" stroke="rgba(184,200,212,.35)" stroke-width="1"/>';
+
+  // Grid lines — 4 evenly spaced
+  for(var gi=1;gi<=4;gi++){
+    var dd=maxDD*(gi/4), gyp=PT+(gi/4)*ch;
+    s+='<line x1="'+PL+'" y1="'+gyp+'" x2="'+(PL+cw)+'" y2="'+gyp+'" stroke="rgba(184,200,212,.07)" stroke-width="1"/>';
+    s+='<text x="'+(PL-5)+'" y="'+(gyp+3)+'" font-family="DM Mono,monospace" font-size="9" fill="#4a6878" text-anchor="end">-'+(dd*100).toFixed(0)+'%</text>';
   }
 
-  // X axis ticks + labels
-  var tickStep=N<=5?1:N<=10?2:N<=15?3:5;
-  for(var xi=0;xi<=N;xi+=tickStep){
-    var xp=gx(xi);
-    s+='<line x1="'+xp+'" y1="'+PT+'" x2="'+xp+'" y2="'+(PT+ch)+'" stroke="rgba(184,200,212,.04)" stroke-width="1"/>';
-    s+='<text x="'+xp+'" y="'+(PT+ch+18)+'" font-family="Rajdhani,sans-serif" font-size="11" font-weight="600" fill="#4a6878" text-anchor="middle">YR '+xi+'</text>';
-  }
+  bars.forEach(function(b,i){
+    var ux=gx(i,0), hx=gx(i,1);
+    var uH=gh(b.unh_dd), hedH=gh(b.hed_dd);
 
-  // Crash marker lines
-  var showCrash=(freq>0&&CE.c_crash>0);
-  if(showCrash){
-    var fr=Math.max(1,Math.round(freq));
-    for(var ci=fr;ci<=N;ci+=fr){
-      s+='<line x1="'+gx(ci)+'" y1="'+PT+'" x2="'+gx(ci)+'" y2="'+(PT+ch)+'" stroke="rgba(232,64,64,.18)" stroke-width="1" stroke-dasharray="3,3"/>';
+    // Unhedged bar — red (always full crash, greyed slightly when current alloc matches)
+    var isCurrentAlloc=(b.alloc===CE.c_alloc);
+    s+='<rect x="'+ux+'" y="'+PT+'" width="'+barW+'" height="'+uH+'" rx="3" fill="#e84040" opacity="'+(isCurrentAlloc?'1':'0.65')+'"/>';
+    // Hedged bar — gold
+    s+='<rect x="'+hx+'" y="'+PT+'" width="'+barW+'" height="'+hedH+'" rx="3" fill="#e8c870" opacity="'+(isCurrentAlloc?'1':'0.65')+'"/>';
+
+    // Highlight ring on current alloc
+    if(isCurrentAlloc){
+      var grpX=PL+i*groupW+4, grpW=groupW-8;
+      s+='<rect x="'+grpX+'" y="'+(PT-3)+'" width="'+grpW+'" height="'+(ch+3)+'" rx="4" fill="none" stroke="rgba(232,200,112,.25)" stroke-width="1.5"/>';
     }
-  }
 
-  // Area fill under hedged line
-  var aD='M '+gx(0)+' '+(PT+ch);
-  for(var ai=0;ai<=N;ai++) aD+=' L '+gx(ai)+' '+gy(hed[ai]);
-  aD+=' L '+gx(N)+' '+(PT+ch)+' Z';
-  s+='<path d="'+aD+'" fill="rgba(232,200,112,.04)"/>';
-
-  // Lines: hedged (gold) then unhedged (grey) on top
-  function mkPath(data,color,width){
-    var d='M '+gx(0)+' '+gy(data[0]);
-    for(var pi=1;pi<=N;pi++) d+=' L '+gx(pi)+' '+gy(data[pi]);
-    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
-  }
-  s+=mkPath(hed,'#e8c870',2.5);
-  s+=mkPath(unh,'#4a6878',2);
-
-  // Crash event dots
-  if(showCrash){
-    var fr2=Math.max(1,Math.round(freq));
-    for(var di=fr2;di<=N;di+=fr2){
-      s+='<circle cx="'+gx(di)+'" cy="'+gy(unh[di])+'" r="4" fill="#e84040"/>';
-      s+='<circle cx="'+gx(di)+'" cy="'+gy(hed[di])+'" r="5" fill="#e8c870" stroke="#080d14" stroke-width="1.5"/>';
+    // Protection bracket
+    var brkX=hx+barW+4;
+    if(uH-hedH>2){
+      s+='<rect x="'+brkX+'" y="'+(PT+hedH)+'" width="4" height="'+(uH-hedH)+'" rx="2" fill="#60e8a0" opacity="0.9"/>';
+      s+='<line x1="'+brkX+'" y1="'+(PT+hedH)+'" x2="'+(brkX+7)+'" y2="'+(PT+hedH)+'" stroke="#60e8a0" stroke-width="1.5"/>';
+      s+='<line x1="'+brkX+'" y1="'+(PT+uH)+'" x2="'+(brkX+7)+'" y2="'+(PT+uH)+'" stroke="#60e8a0" stroke-width="1.5"/>';
+      var brkMidY=PT+(hedH+uH)/2;
+      s+='<text x="'+(brkX+12)+'" y="'+(brkMidY+3)+'" font-family="DM Mono,monospace" font-size="9" fill="#60e8a0" font-weight="700">+'+(b.protection*100).toFixed(1)+'pp</text>';
     }
-  }
 
-  // Set entire SVG in one operation
+    // Bar value labels (only if bar is tall enough)
+    if(uH>16) s+='<text x="'+(ux+barW/2)+'" y="'+(PT+uH-5)+'" font-family="DM Mono,monospace" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">-'+(b.unh_dd*100).toFixed(0)+'%</text>';
+    if(hedH>16) s+='<text x="'+(hx+barW/2)+'" y="'+(PT+hedH-5)+'" font-family="DM Mono,monospace" font-size="9" fill="#080d14" text-anchor="middle" font-weight="700">-'+(b.hed_dd*100).toFixed(1)+'%</text>';
+
+    // X labels
+    var lblX=PL+i*groupW+groupW/2;
+    s+='<text x="'+lblX+'" y="'+(PT+ch+16)+'" font-family="Rajdhani,sans-serif" font-size="13" font-weight="700" fill="'+(isCurrentAlloc?'#e8c870':'#b8c8d4')+'" text-anchor="middle">'+b.alloc+'%</text>';
+    s+='<text x="'+lblX+'" y="'+(PT+ch+29)+'" font-family="DM Mono,monospace" font-size="8" fill="#4a6878" text-anchor="middle">Phylax alloc</text>';
+    s+='<text x="'+lblX+'" y="'+(PT+ch+42)+'" font-family="DM Mono,monospace" font-size="8" fill="#40c880" text-anchor="middle">'+b.absorbed.toFixed(0)+'% of loss absorbed</text>';
+  });
+
+  // Y-axis label
+  s+='<text x="13" y="'+(PT+ch/2)+'" font-family="Rajdhani,sans-serif" font-size="10" font-weight="600" fill="#4a6878" text-anchor="middle" transform="rotate(-90,13,'+(PT+ch/2)+')">DRAWDOWN</text>';
+
+  // Chart subtitle: current crash assumption
+  s+='<text x="'+(PL+cw/2)+'" y="'+(H-4)+'" font-family="DM Mono,monospace" font-size="9" fill="#4a6878" text-anchor="middle">At '+(crash*100).toFixed(0)+'% crash severity · JIBAR '+(CE.c_jibar)+'% · highlighted column = current slider setting</text>';
+
   svg.innerHTML=s;
-  set('ce-chart-title', N+'-Year Portfolio Compounding Simulation');
 }
 
 function buildMilestoneTable(unh,hed,port,horizon){
@@ -1256,92 +1227,6 @@ function buildMilestoneTable(unh,hed,port,horizon){
     html+='</tr>';
   });
   tbody.innerHTML=html;
-}
-
-// ══════════════════════════════════════════════════════════
-// ALPHA-OVER-TIME PANEL
-// Plots (hedged - unhedged) per year on its own zero-baselined chart.
-// Green fill above zero = hedge ahead; red fill below zero = hedge behind.
-// Makes the sawtooth (drag between crashes, snap-back at each crash) legible
-// even when the two absolute-value lines on the main chart sit close together.
-function drawAlphaChart(unh,hed,freq,port,horizon){
-  var svg=document.getElementById('ce-alpha-chart');
-  if(!svg)return;
-  var W=800,H=140,PL=65,PR=20,PT=12,PB=30;
-  var cw=W-PL-PR, ch=H-PT-PB, N=horizon;
-
-  var alpha=[];
-  for(var i=0;i<=N;i++) alpha.push(hed[i]-unh[i]);
-
-  var aMin=Math.min.apply(null,alpha), aMax=Math.max.apply(null,alpha);
-  var minV=Math.min(0,aMin)*1.15, maxV=Math.max(0,aMax)*1.15;
-  if(minV===maxV){minV-=1;maxV+=1;}
-  var rng=maxV-minV;
-  if(!rng||isNaN(rng)||rng<=0){svg.innerHTML='';return;}
-
-  function gx(i){return PL+(i/N)*cw;}
-  function gy(v){return PT+ch-((v-minV)/rng)*ch;}
-  var y0=gy(0);
-
-  var s='';
-
-  // Grid lines + Y labels: top, zero, bottom
-  [maxV,0,minV].forEach(function(gv){
-    var gyp=gy(gv);
-    s+='<line x1="'+PL+'" y1="'+gyp+'" x2="'+(PL+cw)+'" y2="'+gyp+'" stroke="rgba(184,200,212,.06)" stroke-width="1"/>';
-    var sign=gv<-0.5?'-':'';
-    var av=Math.abs(gv);
-    var lab=av>=1e9?'R'+(av/1e9).toFixed(1)+'bn':av>=1e6?'R'+(av/1e6).toFixed(0)+'m':'R'+av.toFixed(0);
-    s+='<text x="'+(PL-5)+'" y="'+(gyp+3)+'" font-family="DM Mono,monospace" font-size="9" fill="#4a6878" text-anchor="end">'+sign+lab+'</text>';
-  });
-
-  // Brighter zero/breakeven baseline
-  s+='<line x1="'+PL+'" y1="'+y0+'" x2="'+(PL+cw)+'" y2="'+y0+'" stroke="rgba(184,200,212,.28)" stroke-width="1"/>';
-
-  // X axis ticks + labels
-  var tickStep=N<=5?1:N<=10?2:N<=15?3:5;
-  for(var xi=0;xi<=N;xi+=tickStep){
-    var xp=gx(xi);
-    s+='<line x1="'+xp+'" y1="'+PT+'" x2="'+xp+'" y2="'+(PT+ch)+'" stroke="rgba(184,200,212,.04)" stroke-width="1"/>';
-    s+='<text x="'+xp+'" y="'+(PT+ch+16)+'" font-family="Rajdhani,sans-serif" font-size="10" font-weight="600" fill="#4a6878" text-anchor="middle">YR '+xi+'</text>';
-  }
-
-  // Crash marker lines (same cadence as main chart)
-  var showCrash=(freq>0&&CE.c_crash>0);
-  if(showCrash){
-    var fr=Math.max(1,Math.round(freq));
-    for(var ci=fr;ci<=N;ci+=fr){
-      s+='<line x1="'+gx(ci)+'" y1="'+PT+'" x2="'+gx(ci)+'" y2="'+(PT+ch)+'" stroke="rgba(232,64,64,.18)" stroke-width="1" stroke-dasharray="3,3"/>';
-    }
-  }
-
-  // Positive area (clamped at 0) — hedge ahead
-  var posD='M '+gx(0)+' '+y0;
-  for(var pi=0;pi<=N;pi++) posD+=' L '+gx(pi)+' '+gy(Math.max(0,alpha[pi]));
-  posD+=' L '+gx(N)+' '+y0+' Z';
-  s+='<path d="'+posD+'" fill="rgba(96,232,160,.16)"/>';
-
-  // Negative area (clamped at 0) — hedge behind
-  var negD='M '+gx(0)+' '+y0;
-  for(var ni=0;ni<=N;ni++) negD+=' L '+gx(ni)+' '+gy(Math.min(0,alpha[ni]));
-  negD+=' L '+gx(N)+' '+y0+' Z';
-  s+='<path d="'+negD+'" fill="rgba(255,96,96,.14)"/>';
-
-  // Alpha line
-  var lineD='M '+gx(0)+' '+gy(alpha[0]);
-  for(var li=1;li<=N;li++) lineD+=' L '+gx(li)+' '+gy(alpha[li]);
-  s+='<path d="'+lineD+'" fill="none" stroke="#e8c870" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
-
-  // Crash event markers on the alpha line itself
-  if(showCrash){
-    var fr2=Math.max(1,Math.round(freq));
-    for(var di=fr2;di<=N;di+=fr2){
-      s+='<circle cx="'+gx(di)+'" cy="'+gy(alpha[di])+'" r="4" fill="#e8c870" stroke="#080d14" stroke-width="1.5"/>';
-    }
-  }
-
-  svg.innerHTML=s;
-  set('ce-alpha-title', 'Alpha Gained Over Time ('+N+'-Year Horizon)');
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1383,6 +1268,7 @@ function initSliders(){
         else if(key==='c_growth') disp=v.toFixed(1)+'%';
         else if(key==='c_jibar')  disp=v.toFixed(2)+'%';
         else if(key==='c_alsi')   disp=Math.round(v).toLocaleString('en-ZA');
+        else if(key==='c_iv')     disp=v.toFixed(1)+'%';
         document.getElementById(lbl).textContent=disp||v;
         runSimulation();
       } else {

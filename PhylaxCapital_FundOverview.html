@@ -203,11 +203,11 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
 <div class="hero">
   <div class="hero-eyebrow">Fund Overview &nbsp;·&nbsp; For Professional Investors</div>
   <h1 class="hero-title">Macro Protector Fund</h1>
-  <p class="hero-sub">Systematic ALSI downside protection for South African equity portfolios. Structural capital floor. Daily liquidity T+1. Engineered to pay out multiples in the exact windows that matter most.</p>
+  <p class="hero-sub">Systematic ALSI downside protection for South African equity portfolios. A ZARONIA-accreting cash core funds a rolling ladder of out-of-the-money SAFEX puts. Daily liquidity T+1. Engineered to pay out multiples in the exact windows that matter most.</p>
   <div class="hero-badges">
     <span class="badge">RIHF — BN90/CISCA</span>
     <span class="badge">Daily Liquidity T+1</span>
-    <span class="badge">Structural Capital Floor</span>
+    <span class="badge">ZARONIA Cash Core</span>
     <span class="badge">SAFEX-Listed Options</span>
     <span class="badge">Rolling Ladder Architecture</span>
   </div>
@@ -221,9 +221,9 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
     <div class="ss-sub">Ladder of SAFEX Puts</div>
   </div>
   <div class="ss-item">
-    <div class="ss-label">Capital Floor</div>
-    <div class="ss-val">0%</div>
-    <div class="ss-sub">Nominal, before fees</div>
+    <div class="ss-label">Strike</div>
+    <div class="ss-val">15% OTM</div>
+    <div class="ss-sub">Four quarterly expiries</div>
   </div>
   <div class="ss-item">
     <div class="ss-label">Target Allocation</div>
@@ -232,8 +232,8 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
   </div>
   <div class="ss-item">
     <div class="ss-label">Option Tenor</div>
-    <div class="ss-val">3–12m</div>
-    <div class="ss-sub">Rolled before theta cliff</div>
+    <div class="ss-val">1–12m</div>
+    <div class="ss-sub">Next four SAFEX quarters</div>
   </div>
   <div class="ss-item">
     <div class="ss-label">Liquidity</div>
@@ -254,22 +254,20 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
     <p><strong>15 rolling 3-month windows</strong> exceeded a 10% decline — one every <strong>16 months</strong> on average. Six distinct crash events in 20 years gives an average gap of <strong>3.3 years</strong> between major events. An equity portfolio manager on a 5-year mandate will statistically encounter <strong>at least two</strong> qualifying crash periods.</p>
   </div>
 
-  <p class="s-body">The critical insight is not just frequency — it is <strong>timing</strong>. The COVID-19 crash arrived when the SAVI implied volatility index was at a multi-year low of 16.5%. Markets had priced almost zero tail risk. By the time volatility spiked above 50%, buying the same protection had become four times more expensive and the crash had already occurred. <strong>Waiting for a signal to hedge is not a strategy — it is a guarantee of buying protection at exactly the wrong time.</strong></p>
+  <p class="s-body">The critical insight is not just frequency — it is <strong>timing</strong>. The COVID-19 crash arrived when the SAVI implied volatility index was at a multi-year low of 16.5%. Markets had priced almost zero tail risk. By the time volatility spiked above 50%, buying the same protection had become several times more expensive and the crash had already occurred. <strong>Waiting for a signal to hedge usually means buying protection at exactly the wrong time.</strong></p>
 
   <div class="tbl-wrap">
   <table class="dtbl">
-    <thead><tr>
-      <th style="text-align:left">Crash Period</th>
-      <th>ALSI Drop</th><th>Entry Vol (SAVI)</th><th>Recovery Time</th><th>Portfolio Loss (R500m)</th>
-    </tr></thead>
+    <thead><tr><th style="text-align:left">Crash Period</th><th>ALSI Drop (entry → low)</th><th>Entry Vol (SAVI)</th><th>Unhedged Portfolio Loss (R500m, price only)</th></tr></thead>
     <tbody>
-      <tr><td>9/11 — Sep 2001</td><td style="color:var(--red2)">−15.7%</td><td>19%</td><td>~18 months</td><td style="color:var(--red2)">R 78m</td></tr>
-      <tr><td>GFC — Q4 2008</td><td style="color:var(--red2)">−33.1%</td><td>24%</td><td>~30 months</td><td style="color:var(--red2)">R 165m</td></tr>
-      <tr><td>COVID — Q1 2020</td><td style="color:var(--red2)">−35.6%</td><td style="color:var(--green2)">16.5% ← cheapest</td><td>~6 months</td><td style="color:var(--red2)">R 178m</td></tr>
-      <tr><td>2022 Q2 Rate Shock</td><td style="color:var(--amber)">−8.9%</td><td>16%</td><td>~6 months</td><td style="color:var(--amber)">R 44m</td></tr>
+      <tr><td>9/11 — Sep 2001</td><td style="color:var(--red2)">−15.7%</td><td>19.0% (assumed)</td><td style="color:var(--red2)">R 78.26m</td></tr>
+      <tr><td>GFC — Q4 2008</td><td style="color:var(--red2)">−33.7%</td><td>27.9%</td><td style="color:var(--red2)">R 168.35m</td></tr>
+      <tr><td>COVID — Q1 2020</td><td style="color:var(--red2)">−34.2%</td><td style="color:var(--green2)">15.9% ← cheapest</td><td style="color:var(--red2)">R 171.13m</td></tr>
+      <tr><td>2022 Q2 Rate Shock</td><td style="color:var(--red2)">−8.9%</td><td>16.0% (assumed)</td><td style="color:var(--red2)">R 44.30m</td></tr>
     </tbody>
   </table>
   </div>
+  <p class="s-body" style="font-size:12px;color:var(--muted)">GFC and COVID use daily All Share and SAVI closes (All Share as proxy for the Top 40). 9/11 and 2022 use modelled entry vol and index levels carried from an earlier version and not re-verified.</p>
 </div>
 </div>
 
@@ -284,9 +282,9 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
     <div class="info-card">
       <h4>What It Is</h4>
       <ul class="blist" style="margin-top:4px">
-        <li><strong>Structural capital floor:</strong> worst case is 0% nominal (before fees) — the JIBAR interest earned in advance funds the option premiums, so the principal is always intact</li>
+        <li><strong>Carry-funded protection:</strong> the cash core earns ZARONIA, and the premium budget is sized so the cash can still grow back to par within a year after fees. There is no capital guarantee — fees, a costly ladder or a market-value loss can leave the fund below par</li>
         <li><strong>Asymmetric payoff:</strong> modest cost in quiet markets, multiples of cost in crashes</li>
-        <li><strong>Continuous rolling ladder:</strong> no timing decisions — overlapping tranches ensure protection is always in place</li>
+        <li><strong>Rolling ladder:</strong> four rungs on the next four SAFEX quarterly expiries, weighted by the SAVI level — no market-timing decisions</li>
         <li><strong>Exchange traded:</strong> SAFEX-listed ALSI options, centrally cleared</li>
       </ul>
     </div>
@@ -295,13 +293,13 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
       <ul class="blist" style="margin-top:4px">
         <li><strong>Not a market hedge:</strong> gradual bear markets may not trigger payouts</li>
         <li><strong>Not a volatility fund:</strong> it buys protection, not volatility exposure</li>
-        <li><strong>Not leveraged:</strong> principal cannot be impaired — only the option budget (JIBAR interest) is at risk</li>
+        <li><strong>Not leveraged:</strong> options are bought outright with cash; the most the option book can lose is the premium paid</li>
         <li><strong>Not discretionary:</strong> no tactical positioning or market timing</li>
       </ul>
     </div>
   </div>
 
-  <p class="s-body">The core principle — maintaining constant, low-cost protection funded entirely by yield rather than capital — has delivered compelling results for global institutional allocators during every major market dislocation of the past two decades. Macro Protector delivers this structural advantage within the South African regulatory framework.</p>
+  <p class="s-body">The core principle — maintaining constant, low-cost protection funded by the carry on the cash core — is used by institutional allocators globally. Macro Protector applies it within the South African regulatory framework.</p>
 </div>
 </div>
 
@@ -314,22 +312,20 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
   <p class="s-body">Rather than a single quarterly position, Macro Protector operates a <strong>continuous rolling ladder</strong> of overlapping put tranches across multiple expiry dates. At any given time the fund holds several live option positions at different stages of their life cycle — providing constant, uninterrupted coverage regardless of when a crash occurs within the calendar.</p>
 
   <div class="callout">
-    <div class="callout-title">The Capital Floor Mechanics</div>
-    <p>Each tranche sizes a JIBAR-linked cash position to mature at exactly NAV at its expiry date. The interest earned in advance on that cash — not the principal — funds the purchase of out-of-the-money put options. The principal is structurally ring-fenced: <strong>the option premium costs nothing beyond foregone yield.</strong></p>
+    <div class="callout-title">How the Premium Budget Is Set</div>
+    <p>The fund holds a ZARONIA-linked cash core (ZARONIA = JIBAR − 15bps during the transition). The premium budget is the <strong>par headroom</strong>: the amount the cash core can spend on options and still grow back to par over a rolling one-year horizon, after management, service and VAT. For a R25m sleeve at today's rates that is about <strong>R 1.18m</strong>. About 95% is deployed on day one, split across the four rungs by the SAVI signal (low vol → spread evenly; high vol → weighted to the nearest expiry). The cash is not ring-fenced: the fund is marked daily and can finish below par.</p>
   </div>
-
-
 
   <div class="s-rule"></div>
   <h3 style="font-family:'Rajdhani',sans-serif;font-size:18px;color:var(--plat2);margin-bottom:12px">Rolling Before the Theta Cliff</h3>
-  <p class="s-body">Positions are not held to expiry. Each tranche is sold before the <strong>theta cliff</strong> — the point where daily time-value decay accelerates sharply. For 90-day puts this typically occurs at 40–50 days before expiry. The rolling ladder means a fresh tranche is always being entered while an existing tranche is being rolled, maintaining continuous coverage at every point in time.</p>
+  <p class="s-body">Positions are not held to expiry. Each rung is sold before the <strong>theta cliff</strong> — the point where daily time-value decay accelerates sharply. This typically occurs at 40–50 days before expiry. The rolling ladder means a fresh tranche is always being entered while an existing tranche is being rolled, maintaining continuous coverage at every point in time.</p>
   <ul class="blist">
-    <li><strong>Buy:</strong> puts with 90 days to the next SAFEX expiry, 10% OTM, funded by JIBAR interest</li>
-    <li><strong>Monitor:</strong> daily pricing and delta tracking across all live tranches</li>
-    <li><strong>Roll:</strong> sell before theta cliff, capturing both intrinsic value and elevated time value in a crash</li>
-    <li><strong>Replace:</strong> enter fresh puts for the next expiry, resetting the clock and rebuilding coverage</li>
+    <li><strong>Buy:</strong> puts struck 15% below the index on the next four SAFEX quarterly expiries (third Thursday of Mar/Jun/Sep/Dec), skipping rungs under 45 days; minimum 10 contracts per trade</li>
+    <li><strong>Monitor:</strong> daily Black-76 pricing, delta and coverage across all live rungs</li>
+    <li><strong>Roll:</strong> sell the nearest rung before the theta cliff, capturing intrinsic value and any elevated time value in a crash</li>
+    <li><strong>Replace:</strong> buy the next quarterly expiry so four rungs are always live</li>
   </ul>
-  <p class="s-body">This ladder structure means there is no single quarterly window in which a crash must occur to generate a payout. <strong>Every trading day the fund holds live protection.</strong> A crash at any point in the month triggers the appropriate live tranche — the overlapping architecture eliminates the single-expiry timing risk entirely.</p>
+  <p class="s-body">This ladder structure means there is no single quarterly window in which a crash must occur to generate a payout. <strong>Every trading day the fund holds live protection.</strong> A crash at any point triggers the live rungs, which removes single-expiry timing risk.</p>
 
   <div class="s-rule"></div>
   <h3 style="font-family:'Rajdhani',sans-serif;font-size:18px;color:var(--plat2);margin-bottom:12px">T+1 Daily Liquidity</h3>
@@ -341,17 +337,17 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
 <div class="section" id="maths">
 <div class="section-inner">
   <div class="s-eyebrow">04 — The Mathematics</div>
-  <h2 class="s-title">Black-Scholes Pricing — Buy Cheap, Sell Expensive</h2>
-  <p class="s-body">All option pricing uses the industry-standard Black-Scholes model for equity index options. The put option price at entry is determined by the current ALSI level, the 10% OTM strike, JIBAR as the risk-free rate, and the prevailing SAVI implied volatility. The critical insight is the asymmetry between <strong>entry vol</strong> and <strong>crash vol</strong>.</p>
+  <h2 class="s-title">Black-76 Pricing with Skew — Buy Cheap, Sell Expensive</h2>
+  <p class="s-body">Options are priced with the Black-76 model on the index future (F = S·e<sup>(r−q)T</sup>), with ZARONIA as the discount rate and the SAVI as the at-the-money volatility. Out-of-the-money strikes carry an <strong>assumed volatility skew</strong> (about 0.40 vol points per unit of log-moneyness over √T, capped at +15 vol points). The skew is a placeholder until SAFEX strike-level data is sourced; its effect is to make 15% OTM puts materially dearer than a flat-vol model, so fewer contracts are bought per rand of budget. The critical insight remains the asymmetry between <strong>entry vol</strong> and <strong>crash vol</strong>.</p>
 
   <div class="callout">
-    <div class="callout-title">How the Capital Floor Works</div>
-    <p>Each tranche of the fund holds a JIBAR-linked cash position sized to mature at exactly the amount invested. The <strong>interest earned in advance</strong> on that cash — not the principal — is used to purchase out-of-the-money put options. If the options expire worthless, the cash matures back to the full amount invested. The principal is never at risk. The only cost is the foregone interest on the option budget — a small fraction of the total allocation.</p>
+    <div class="callout-title">What the Carry Funds</div>
+    <p>Premiums are paid from the cash core, and the budget is limited so that the core can still accrete to par over a year. If the options expire worthless, the cost is the premium plus fees; the fund is then close to, but not guaranteed to be at, par. The cost of protection is a small fraction of the allocation, but it is a real cost, not a free one.</p>
   </div>
 
   <div class="callout">
     <div class="callout-title">The Vol Asymmetry — The Engine of the Strategy</div>
-    <p>Options are purchased continuously when markets are calm and implied vol is low. When a crash occurs, volatility spikes dramatically — increasing the value of every contract held far beyond its intrinsic value alone. The fund systematically buys at low vol and sells at high vol, without needing to time any market entry. <strong>A −33% crash typically causes SAVI to spike from ~18% to ~65% — the same contract that cost R4,500 at entry becomes worth over R110,000 at the roll date. That is the compounding of intrinsic value and vol premium working simultaneously.</strong></p>
+    <p>Options are purchased continuously when markets are calm and implied vol is low. When a crash occurs, volatility spikes dramatically — increasing the value of every contract held far beyond its intrinsic value alone. The fund systematically buys at low vol and sells at high vol, without needing to time any market entry. <strong>In the model, a −33% crash lifts SAVI from about 18% to about 80% from a calm start (in 2008, from an already-elevated 28%, SAVI actually reached 57%). Vol is calibrated on the 2020 crash and applied multiplicatively, capped at 150%. Intrinsic value and vol premium rise together, which is why option marks can be many multiples of the premium paid.</strong></p>
   </div>
 </div>
 </div>
@@ -360,8 +356,8 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
 <div class="section" id="performance">
 <div class="section-inner">
   <div class="s-eyebrow">05 — Historical Performance</div>
-  <h2 class="s-title">Five Crash Scenarios — Independently Verified</h2>
-  <p class="s-body">Hypothetical reconstructions assuming a R500m equity portfolio with 5% Macro Protector allocation (R25m sleeve). Payout calculated using Black-Scholes at the roll date — capturing both intrinsic value and the vol spike premium that the rolling ladder is specifically designed to harvest.</p>
+  <h2 class="s-title">Five Crash Scenarios — Rebuilt on the Current Strategy</h2>
+  <p class="s-body">Hypothetical reconstructions assuming a R500m equity portfolio with a 5% Macro Protector allocation (R25m sleeve). Each uses the live dashboard's engine: Black-76 with assumed skew, a SAVI-weighted four-rung ladder at 15% OTM, par-headroom budget, and current fees (management 1.5% + service 0.4% + 15% VAT, performance 20% + VAT over the ZARONIA hurdle, accrued). The ladder is bought once and marked at the low — there is no rolling or harvesting, and options are valued at model mid. GFC and COVID use your daily All Share and SAVI data; 9/11, 2022 and March 2026 use modelled inputs (index levels carried from earlier versions, entry vol assumed) and are illustrative.</p>
 
   <div class="scenario-grid">
     <div class="sc-card">
@@ -369,29 +365,32 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
       <div class="sc-event">9/11 Terror Attacks</div>
       <div class="sc-drop">−15.7%</div>
       <div class="sc-rows">
-        <div class="sc-row"><span class="sc-rk">Fund Return</span><span class="sc-rv gc">+31.3%</span></div>
-        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 11.73m</span></div>
-        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">19.0×</span></div>
+        <div class="sc-row"><span class="sc-rk">Fund Return (net)</span><span class="sc-rv gc">+7.3%</span></div>
+        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 5.52m</span></div>
+        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">3.3×</span></div>
+        <div class="sc-row"><span class="sc-rk">Of which options</span><span class="sc-rv">R 1.76m</span></div>
       </div>
     </div>
     <div class="sc-card">
       <div class="sc-period">Q4 2008</div>
       <div class="sc-event">Global Financial Crisis</div>
-      <div class="sc-drop">−33.1%</div>
+      <div class="sc-drop">−33.7%</div>
       <div class="sc-rows">
-        <div class="sc-row"><span class="sc-rk">Fund Return</span><span class="sc-rv gc">+81.5%</span></div>
-        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 28.65m</span></div>
-        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">38.3×</span></div>
+        <div class="sc-row"><span class="sc-rk">Fund Return (net)</span><span class="sc-rv gc">+36.2%</span></div>
+        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 17.25m</span></div>
+        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">9.1×</span></div>
+        <div class="sc-row"><span class="sc-rk">Of which options</span><span class="sc-rv">R 11.04m</span></div>
       </div>
     </div>
     <div class="sc-card">
       <div class="sc-period">Q1 2020</div>
       <div class="sc-event">COVID-19 Pandemic</div>
-      <div class="sc-drop">−35.6%</div>
+      <div class="sc-drop">−34.2%</div>
       <div class="sc-rows">
-        <div class="sc-row"><span class="sc-rk">Fund Return</span><span class="sc-rv gc">+139.2%</span></div>
-        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 43.71m</span></div>
-        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">106.8×</span></div>
+        <div class="sc-row"><span class="sc-rk">Fund Return (net)</span><span class="sc-rv gc">+40.6%</span></div>
+        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 18.52m</span></div>
+        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">19.7×</span></div>
+        <div class="sc-row"><span class="sc-rk">Of which options</span><span class="sc-rv">R 12.86m</span></div>
       </div>
     </div>
     <div class="sc-card">
@@ -399,41 +398,42 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
       <div class="sc-event">Ukraine / Rate Shock</div>
       <div class="sc-drop">−8.9%</div>
       <div class="sc-rows">
-        <div class="sc-row"><span class="sc-rk">Fund Return</span><span class="sc-rv" style="color:var(--amber)">−1.1% (OTM)</span></div>
-        <div class="sc-row"><span class="sc-rk">Fund Cost</span><span class="sc-rv" style="color:var(--red2)">R 274k foregone yield</span></div>
-        <div class="sc-row"><span class="sc-rk">Portfolio benefit</span><span class="sc-rv tc">5% not in equities</span></div>
+        <div class="sc-row"><span class="sc-rk">Fund Return (net)</span><span class="sc-rv" style="color:var(--amber)">+1.0%</span></div>
+        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 2.22m</span></div>
+        <div class="sc-row"><span class="sc-rk">Of which options</span><span class="sc-rv">+R 75k</span></div>
       </div>
     </div>
     <div class="sc-card">
       <div class="sc-period">March 2026</div>
-      <div class="sc-event">US-Israeli Iran Strikes</div>
-      <div class="sc-drop">−12.97%</div>
+      <div class="sc-event">Middle East Strikes</div>
+      <div class="sc-drop">−13.0%</div>
       <div class="sc-rows">
-        <div class="sc-row"><span class="sc-rk">Fund Return</span><span class="sc-rv gc">+11.7%</span></div>
-        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 6.16m</span></div>
-        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">13.6×</span></div>
+        <div class="sc-row"><span class="sc-rk">Fund Return (net)</span><span class="sc-rv gc">+5.2%</span></div>
+        <div class="sc-row"><span class="sc-rk">Capital Saved</span><span class="sc-rv tc">R 4.46m</span></div>
+        <div class="sc-row"><span class="sc-rk">Protection Ratio</span><span class="sc-rv ac">6.0×</span></div>
+        <div class="sc-row"><span class="sc-rk">Of which options</span><span class="sc-rv">R 1.55m</span></div>
       </div>
     </div>
     <div class="sc-card" style="border-color:rgba(232,160,32,.2);background:rgba(232,160,32,.03)">
-      <div class="sc-period">The 2022 Lesson</div>
-      <div class="sc-event" style="color:var(--amber)">The Cost of Insurance</div>
-      <div class="sc-drop" style="color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:8px">Options expired OTM.<br>Fund returned −1.1%.</div>
+      <div class="sc-period">Reading the Numbers</div>
+      <div class="sc-event" style="color:var(--amber)">Cash vs Options</div>
+      <div class="sc-drop" style="color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:8px">Most of the saving in mild falls is the sleeve being in cash, not the options.</div>
       <div class="sc-rows">
-        <div class="sc-row"><span class="sc-rk">True annual cost</span><span class="sc-rv" style="color:var(--amber)">~0.09% of portfolio</span></div>
-        <div class="sc-row"><span class="sc-rk">Capital floor held</span><span class="sc-rv gc">0% nominal ✓</span></div>
-        <div class="sc-row"><span class="sc-rk">Foregone yield</span><span class="sc-rv" style="color:var(--red2)">R 274k option budget</span></div>
+        <div class="sc-row"><span class="sc-rk">2022: options net</span><span class="sc-rv" style="color:var(--amber)">+R 75k</span></div>
+        <div class="sc-row"><span class="sc-rk">2022: sleeve in cash</span><span class="sc-rv tc">+R 2.28m</span></div>
+        <div class="sc-row"><span class="sc-rk">Deep falls (GFC, COVID)</span><span class="sc-rv gc">options dominate</span></div>
       </div>
     </div>
   </div>
 
   <div class="callout-green">
-    <div class="callout-title">The COVID Lesson — The Ladder Buys When It Is Cheap</div>
-    <p>In Q1 2020 implied volatility was at a multi-year low of 16.5%. Had our option budget been deployed at that level — <strong>R409,284 per tranche</strong> — it would have funded puts that paid out <strong>R35.2m per tranche</strong> at the roll date. If that same allocation had instead only entered in March 2020 after volatility spiked above 50%, the identical budget would have purchased fewer than 30 contracts. <strong>The ladder's continuous, unconditional rolling is the mechanism that ensures positioning always occurs at the cheapest available vol — never scrambling to buy after the crash has already started.</strong></p>
+    <div class="callout-title">The COVID Lesson — Cheap Vol at Entry</div>
+    <p>On 2 January 2020 SAVI was 15.9%. The ladder cost R 940k and was marked at R 13.81m on 19 March (14.7× premium) as SAVI reached 47.1%. Positioning after volatility had already spiked would have bought far fewer contracts for the same budget. A sleeve that holds protection through calm periods is what ensures the cheap entry is not missed. In 2008, entry vol was already 27.9%, the same budget bought fewer contracts, and the multiple was 6.8×.</p>
   </div>
 
   <div class="callout">
     <div class="callout-title">The 2022 Lesson — What Insurance Costs</div>
-    <p>In 2022 the ALSI fell 8.9%, ending above the 10% OTM strike — options would have expired worthless. The hypothetical fund return would have been −1.1%, with the total cost being <strong>R274k in foregone JIBAR yield</strong> on the option budget. That is the total and complete cost of a full year of portfolio protection. As a percentage of a R500m equity portfolio: <strong>0.055%</strong>. The 5% carve-out itself would not have been in equities during the drawdown — it would not have lost equity value. This is the asymmetric cost structure that makes the strategy defensible regardless of whether a qualifying crash occurs.</p>
+    <p>In the modelled 2022 fall of 8.9% the puts finish out of the money, so the option book contributes +R 75k net of premium. The fund return is +1.0% after fees, with the sleeve's cash carry roughly offsetting the premium and fees. The portfolio benefit is mostly that 5% was held in cash rather than equity (R 2.28m). The strategy's cost in a quiet or mild year is the premium plus fees, partly recovered by carry.</p>
   </div>
 </div>
 </div>
@@ -443,7 +443,7 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
 <div class="section-inner">
   <div class="s-eyebrow">06 — Cost Structure</div>
   <h2 class="s-title">Total Cost: Option Budget + Fund Fees on the Full Allocation</h2>
-  <p class="s-body">The total cost of Macro Protector has two components. The first is the <strong>option budget</strong> — the JIBAR interest earned in advance on the cash core, spent on put premiums. The second is the <strong>fund operating cost</strong> — management, platform and administration fees applied to the full Phylax allocation. Both components are shown below for a 5% allocation on a R500m portfolio (R25m sleeve).</p>
+  <p class="s-body">The cost of Macro Protector has three parts: the <strong>option premium</strong> (paid from the carry on the cash core), the <strong>management and service fees</strong> on the sleeve, and a <strong>performance fee</strong> that is only charged on returns above the ZARONIA hurdle. Shown for a 5% allocation on a R500m portfolio (R25m sleeve) at JIBAR 7.5% / ZARONIA 7.35%.</p>
 
   <div class="tbl-wrap">
   <table class="cost-table">
@@ -451,19 +451,19 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
       <th>Cost Component</th><th>Annual Amount</th><th>Basis</th><th>% of R500m Portfolio</th>
     </tr></thead>
     <tbody>
-      <tr><td>Option premium (JIBAR 7.5%)</td><td>~R454k</td><td>JIBAR interest on cash core</td><td style="color:var(--teal2)">0.091%</td></tr>
-      <tr><td>Management fee (1.0% p.a.)</td><td>~R250k</td><td>On R25m sleeve</td><td style="color:var(--amber)">0.050%</td></tr>
-      <tr><td>Prescient platform (20bps, min R216k)</td><td>~R216k</td><td>On R25m sleeve (min applies)</td><td style="color:var(--amber)">0.043%</td></tr>
-      <tr><td>CAEP Cat2A (R35k/mo + 20bps)</td><td>~R470k</td><td>Fixed + 20bps on sleeve</td><td style="color:var(--amber)">0.094%</td></tr>
-      <tr><td><strong>Total annual cost (all-in)</strong></td><td><strong>~R1.39m</strong></td><td>All components</td><td style="color:var(--red2)"><strong>0.278%</strong></td></tr>
+      <tr><td>Option premium budget (par headroom)</td><td>up to ~R 1.18m</td><td>Funded from ZARONIA carry on the cash core</td><td style="color:var(--teal2)">0.236%</td></tr>
+      <tr><td>Management fee (1.5% + 15% VAT)</td><td>~R 431k</td><td>On R25m sleeve</td><td style="color:var(--amber)">0.086%</td></tr>
+      <tr><td>Service fee (0.4% + 15% VAT)</td><td>~R 115k</td><td>On R25m sleeve</td><td style="color:var(--amber)">0.023%</td></tr>
+      <tr><td><strong>Fixed fees (incl. VAT)</strong></td><td><strong>~R 546k</strong></td><td>2.185% of sleeve</td><td style="color:var(--red2)"><strong>0.109%</strong></td></tr>
+      <tr><td>Performance fee</td><td>20% + VAT</td><td>Only on NAV growth above the ZARONIA hurdle; accrued, crystallised at SAFEX expiry</td><td style="color:var(--muted)">variable</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="s-body" style="font-size:12px;color:var(--muted)">Total cost shown for R25m sleeve (5% of R500m portfolio) at JIBAR 7.5%. In crash years, the fund payout has historically been 7–107× the total annual cost. Prescient platform minimum of R216k/yr means cost efficiency improves materially above R100m AUM.</p>
+  <p class="s-body" style="font-size:12px;color:var(--muted)">The premium budget is an upper bound set by carry, not an extra fee: it is the part of the cash return spent on options. Platform and administration costs are not shown here and should be confirmed with the platform provider. Fees are applied to the sleeve, so the share of the total portfolio falls as the portfolio grows relative to the sleeve.</p>
 
   <div class="callout">
     <div class="callout-title">Cost in Context</div>
-    <p>The R1.39m annual all-in cost on a R500m portfolio represents <strong>0.28% of total portfolio value</strong>. Against a −33% crash scenario where the fund returns R28–44m of capital to the portfolio, this cost is recovered in the first week of a qualifying event. The question for any portfolio manager is not whether to pay 0.28% per year for tail protection — it is whether the next crash will cost more than 0.28% of portfolio value. History answers that question clearly.</p>
+    <p>On a R500m portfolio the fixed fees are about <strong>0.11%</strong>, and the premium budget up to a further 0.24% (paid from carry). In the modelled deep falls (GFC, COVID) the sleeve returned +36% to +41% net and saved R 17.25m to R 18.52m of capital; in the mild falls the saving was R 2.22m to R 4.46m, mostly from the cash carve-out. Whether the next crash will cost more than this each year is the question for any portfolio manager.</p>
   </div>
 </div>
 </div>
@@ -481,7 +481,7 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
         <li>Retail Investor Hedge Fund (RIHF)</li>
         <li>Registered under CISCA / Board Notice 90</li>
         <li><strong>Manager:</strong> Phylax Capital</li>
-        <li>Platform: Prescient (Category 2A)</li>
+        <li>Platform and administrator: to be confirmed</li>
       </ul>
     </div>
     <div class="info-card">
@@ -490,7 +490,7 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
         <li>Daily NAV calculation</li>
         <li>T+1 redemptions — same-day notice, next-day settlement</li>
         <li>SAFEX-listed ALSI options — exchange-traded, centrally cleared</li>
-        <li>Cash held in daily-dealing money market instruments to support T+1 liquidity</li>
+        <li>Cash core held in daily-dealing ZARONIA-linked money market instruments to support T+1 liquidity</li>
         <li>Target allocation: 3–7% of equity portfolio AUM</li>
       </ul>
     </div>
@@ -501,11 +501,11 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
   <div class="risk-grid">
     <div class="risk-card">
       <h5>Options Expire OTM</h5>
-      <p>If the ALSI does not breach the 10% OTM strike at roll date, options have no intrinsic value. The fund returns the capital floor — 0% nominal before fees. This is the expected outcome in most years and is fully anticipated in the cost structure.</p>
+      <p>If the ALSI does not fall through the 15% OTM strike, options have little or no intrinsic value. The fund then earns carry on its cash core less the premium and fees, which is the expected outcome in most years. There is no capital guarantee.</p>
     </div>
     <div class="risk-card">
       <h5>SAFEX Execution at Smaller Fund Size</h5>
-      <p>Bid/offer spreads on OTM ALSI puts are wider at smaller contract counts. Below critical mass, execution costs are higher as a percentage of premium. Once the fund reaches institutional scale, tighter spreads and better pricing are achievable — this risk diminishes as AUM grows.</p>
+      <p>Bid/offer spreads on OTM ALSI puts are wider at smaller contract counts. Below critical mass, execution costs are higher as a percentage of premium, and the 10-contract minimum may leave outer rungs untraded. Once the fund reaches institutional scale, tighter spreads and better pricing are achievable — this risk diminishes as AUM grows.</p>
     </div>
   </div>
 
@@ -513,20 +513,20 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
   <h3 style="font-family:'Rajdhani',sans-serif;font-size:18px;color:var(--plat2);margin-bottom:16px">Structural Advantages of the Rolling Ladder</h3>
   <div class="risk-grid">
     <div class="benefit-card">
-      <h5>Intra-Quarter Coverage — Eliminated as a Risk</h5>
-      <p>With overlapping tranches at multiple expiry dates, a crash at any point in the calendar hits at least one live position. There is no single quarterly window that must be "hit" to generate a payout. The ladder converts timing risk into a structural advantage.</p>
+      <h5>Intra-Quarter Coverage</h5>
+      <p>With rungs at four expiry dates, a crash at any point hits at least one live position, so no single quarterly window must be "hit" to generate a payout.</p>
     </div>
     <div class="benefit-card">
-      <h5>High Entry Vol — No Longer a Risk</h5>
-      <p>Because the ladder rolls continuously, individual tranches are entered at various vol levels over time. High vol on one entry date is offset by lower vol on others — the portfolio cost averages across many entry points. No single entry decision determines the overall cost or coverage.</p>
+      <h5>High Entry Vol — Managed, Not Removed</h5>
+      <p>Entries are spread over time, so no single date fixes the cost. When SAVI is high the ladder weights toward the nearest expiry and the budget buys fewer contracts; the 2008 case shows a smaller multiple from an already-elevated start.</p>
     </div>
     <div class="benefit-card">
       <h5>Vol Spike at Roll — A Feature, Not a Risk</h5>
-      <p>When a crash occurs, implied volatility spikes dramatically. Because positions are rolled (sold) rather than held to expiry, this vol spike is captured in the sale price. The ladder is specifically designed to sell into elevated vol — this is where the majority of the payout premium above intrinsic value is generated.</p>
+      <p>When a crash occurs, implied volatility spikes dramatically. Because positions are sold before expiry rather than held to it, the vol spike is captured in the sale price. In practice the exit price depends on SAFEX liquidity and bid-offer spreads; the scenarios show a 25% mark-down sensitivity.</p>
     </div>
     <div class="benefit-card">
       <h5>Theta Management — Pre-Cliff Roll</h5>
-      <p>All positions are rolled before the theta cliff — the accelerated decay zone at the final 40–50 days before expiry. Pre-cliff rolling preserves time value and ensures each tranche is replaced while it still carries meaningful premium, maintaining the coverage quality of the ladder at all times.</p>
+      <p>Rungs are rolled before the theta cliff — the accelerated decay zone in the final 40–50 days before expiry. Pre-cliff rolling preserves time value and ensures each tranche is replaced while it still carries meaningful premium, maintaining the coverage quality of the ladder at all times.</p>
     </div>
   </div>
 </div>
@@ -537,10 +537,9 @@ body{background:var(--bg);color:var(--plat2);font-family:'DM Sans',sans-serif;
   <div class="foot-disc">
     This document is prepared for professional and institutional investors only and does not constitute investment advice or a solicitation to invest.
     All historical scenario calculations are hypothetical reconstructions — the fund was not operational during the periods illustrated.
-    Past modelled performance does not guarantee future results. The structural capital floor applies before fees; the option budget (JIBAR interest on cash core) represents the maximum option-related cost per tranche.
-    Black-Scholes calculations independently verified against reference implementations.<br><br>
+    Past modelled performance does not guarantee future results. The fund carries no capital guarantee. Option prices use Black-76 with an assumed volatility skew that has not yet been calibrated to SAFEX strike-level data; results are model outputs and depend on execution, spreads and the volatility surface at trade date.<br><br>
     <strong style="color:var(--plat)">Phylax Capital &nbsp;·&nbsp; Macro Protector Fund</strong><br>
-    Prescient Fund Platform &nbsp;·&nbsp; CAEP Asset Managers (Pty) Ltd, FSP 33933
+    Phylax Capital — RIHF (BN90)
   </div>
 </footer>
 

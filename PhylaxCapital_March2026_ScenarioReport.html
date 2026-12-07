@@ -201,7 +201,7 @@ body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;mi
     </div>
   </div>
   <div class="hdr-right">
-    <div class="period-badge">1 March 2026 — 1 April 2026</div>
+    <div class="period-badge">28 February 2026 — 31 March 2026</div>
     <div class="event-pill">Middle East Geopolitical Crisis — ALSI Crash Event</div>
     <div class="disc-tag">Modelled scenario — fund was not live in March 2026</div>
   </div>
@@ -263,110 +263,98 @@ body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;mi
 <div class="g5" style="margin-bottom:22px">
   <div class="mc"><div class="mc-l">Total Portfolio</div><div class="mc-v" style="color:var(--plat2)">R 500m</div><div class="mc-s">R 500,000,000</div></div>
   <div class="mc"><div class="mc-l">Phylax Allocation</div><div class="mc-v" style="color:var(--teal2)">5%</div><div class="mc-s">R 25,000,000</div></div>
-  <div class="mc r"><div class="mc-l">Equity Book</div><div class="mc-v" style="color:var(--plat)">R 475m</div><div class="mc-s">95% in ALSI-tracking equity</div></div>
+  <div class="mc r"><div class="mc-l">Equity Book</div><div class="mc-v" style="color:var(--plat)">R 475m</div><div class="mc-s">95% in equity (tracks the ALSI)</div></div>
   <div class="mc r"><div class="mc-l">ALSI Drop (March)</div><div class="mc-v" style="color:var(--red)">&#8209;12.97%</div><div class="mc-s">119,500 → 104,000</div></div>
-  <div class="mc a"><div class="mc-l">Period</div><div class="mc-v" style="color:var(--amber)">31 days</div><div class="mc-s">1 Mar → 1 Apr 2026</div></div>
+  <div class="mc a"><div class="mc-l">Period</div><div class="mc-v" style="color:var(--amber)">31 days</div><div class="mc-s">28 Feb → 31 Mar 2026</div></div>
 </div>
 
 <!-- FUND MECHANICS -->
 <div class="panel">
-  <div class="sh teal">How the Phylax Fund Worked During This Period</div>
+  <div class="sh teal">How the Phylax Fund Would Have Worked During This Period</div>
 
   <div class="mech-row mech-cap">
     <div class="mech-icon">&#128274;</div>
     <div class="mech-body">
-      <div class="mech-name">R25,000,000 — Capital in JIBAR Money Market (100% Safe)</div>
-      <div class="mech-desc">The full R25m sits in JIBAR-linked fixed rate notes. It earns interest and cannot be lost. This is the capital guarantee.</div>
+      <div class="mech-name">R25,000,000 — Phylax sleeve, held as a ZARONIA-accreting cash core</div>
+      <div class="mech-desc">Daily-dealing cash earning ZARONIA (JIBAR −15bps = 6.85% here). Premiums are paid out of cash and the cash core is always measured against par — there is no guarantee, and fees and market moves can take the fund below par.</div>
     </div>
     <div class="mech-amt" style="color:var(--teal2)">R 25,000,000</div>
   </div>
 
-  <div style="margin:8px 14px;font-size:9px;color:var(--muted);font-family:'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase">The interest earned funds the protection</div>
+  <div style="margin:8px 14px;font-size:9px;color:var(--muted);font-family:'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase">Carry sets the protection budget</div>
 
   <div class="mech-row mech-inc">
     <div class="mech-icon">+</div>
     <div class="mech-body">
-      <div class="mech-name">JIBAR Yield Earned (90-day quarterly budget)</div>
-      <div class="mech-desc">R25,000,000 &times; 7.5% &times; 90 &divide; 365 = quarterly options budget</div>
+      <div class="mech-name">Par-headroom budget (rolling one-year horizon, after fees)</div>
+      <div class="mech-desc">Premium the cash core can fund while still growing back to par over a year after management, service and VAT. R 1.07m &times; 95% deployed on day one.</div>
     </div>
-    <div class="mech-amt" style="color:var(--teal2)">R 463,014</div>
+    <div class="mech-amt" style="color:var(--teal2)">R 1.02m</div>
   </div>
 
   <div class="mech-row mech-exp">
     <div class="mech-icon">&#8722;</div>
     <div class="mech-body">
-      <div class="mech-name">ALSI Put Options Purchased — 76 Contracts (10% OTM, June expiry)</div>
-      <div class="mech-desc">Strike: 107,550 (10% below 119,500). Option premium: ~609 index pts &times; R10 = R6,090/contract. 76 contracts purchased.</div>
+      <div class="mech-name">SAFEX put ladder bought 28 Feb 2026 — strike 101 575 (15% OTM)</div>
+      <div class="mech-desc">Weights follow the SAVI signal (18% entry vol → 40/35/15/10% across the four rungs). 28 × Jun 2026 puts at R 14k each; 15 × Sep 2026 puts at R 23k each. Rungs below the 10-contract minimum are not traded at this sleeve size. Strike vol includes the assumed skew.</div>
     </div>
-    <div class="mech-amt" style="color:#f07070">&#8722; R 462,840</div>
+    <div class="mech-amt" style="color:#f07070">&#8722; R 747k</div>
   </div>
 
-  <div class="mech-row mech-inc" style="background:rgba(64,200,128,.05);border-color:rgba(64,200,128,.15)">
-    <div class="mech-icon">=</div>
-    <div class="mech-body">
-      <div class="mech-name">Residual Yield (returned above capital in flat market)</div>
-      <div class="mech-desc">R463,014 &minus; R462,840 = R174 returned above capital if no crash occurs this quarter</div>
-    </div>
-    <div class="mech-amt" style="color:var(--green)">R 174</div>
-  </div>
-
-  <div style="margin:14px 14px 8px;font-size:9px;color:#f07070;font-family:'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase">The crash occurs — puts move from OTM to ITM</div>
+  <div style="margin:14px 14px 8px;font-size:9px;color:#f07070;font-family:'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase">The market falls — the front rungs approach the money and implied vol rises</div>
 
   <div class="mech-row mech-exp">
     <div class="mech-icon">!</div>
     <div class="mech-body">
-      <div class="mech-name">ALSI Falls to 104,000 — Puts Move INTO THE MONEY</div>
-      <div class="mech-desc">Strike 107,550 vs ALSI 104,000 = 3,550 points in the money. Delta, Gamma and Vega all engage. Payout calculated using Black-Scholes delta-gamma-vega approximation.</div>
+      <div class="mech-name">ALSI falls to 104 000 (−12.97%) — SAVI 18% → 29.2% (modelled)</div>
+      <div class="mech-desc">Strike 101 575 is still 2 425 points out of the money: the index fell 13.0% against a 15% strike distance, so there is no intrinsic value and the gain is time and volatility premium. Each rung is repriced at its own remaining life with Black-76 and skew.</div>
     </div>
-    <div class="mech-amt" style="color:var(--red)">&#8209;12.97% ALSI</div>
+    <div class="mech-amt" style="color:var(--red)">−12.97% ALSI</div>
   </div>
 
   <div class="mech-row mech-gain">
     <div class="mech-icon">&#8593;</div>
     <div class="mech-body">
-      <div class="mech-name">Total Options Payout (Delta + Gamma + Vega)</div>
-      <div class="mech-desc">
-        Delta gain: R4,346,248 &nbsp;&bull;&nbsp; Gamma bonus (ITM 40%): R1,738,499 &nbsp;&bull;&nbsp; Vega bonus (ITM 35%): R1,521,187<br/>
-        Payout = R462,840 budget + R4,346,248 + R1,738,499 + R1,521,187
-      </div>
+      <div class="mech-name">Option book, marked to model</div>
+      <div class="mech-desc">Premium paid R 747k → mark R 2.30m (3.1× premium). Mid-market model price, not a realised sale.</div>
     </div>
-    <div class="mech-amt" style="color:var(--green)">R 8,068,774</div>
+    <div class="mech-amt" style="color:var(--green)">R 2.30m</div>
   </div>
 
   <div class="mech-row mech-tot">
     <div class="mech-icon">=</div>
     <div class="mech-body">
-      <div class="mech-name">Total Phylax Fund Value on 1 April 2026</div>
-      <div class="mech-desc">Capital R25,000,000 + options payout R8,068,774 + residual R174 = total investor value</div>
+      <div class="mech-name">Phylax fund value on 31 March 2026, net of fees</div>
+      <div class="mech-desc">Cash core R 24.35m (after R 48k of management and service fees incl. VAT) + option book R 2.30m − accrued performance fee R 345k (20% + VAT above the ZARONIA hurdle; crystallises at the next SAFEX expiry).</div>
     </div>
-    <div class="mech-amt" style="color:var(--teal2);font-size:15px">R 33,068,948</div>
+    <div class="mech-amt" style="color:var(--teal2);font-size:15px">R 26.30m</div>
   </div>
 </div>
 
 <!-- SAVED BANNER -->
 <div class="saved-banner">
   <div class="sv-left">
-    <div class="sv-lbl">Capital Saved vs Unprotected Portfolio</div>
-    <div class="sv-val">R 10,985,781</div>
-    <div class="sv-sub">Difference between portfolio with Phylax and portfolio without Phylax</div>
+    <div class="sv-lbl">Capital Saved vs Fully Invested Portfolio</div>
+    <div class="sv-val">R 4.46m</div>
+    <div class="sv-sub">Of which options net of premium R 1.55m; sleeve held in cash instead of equity R 3.31m; fees −R 393k</div>
   </div>
   <div style="width:1px;background:rgba(255,167,38,.25);align-self:stretch;margin:0 24px"></div>
   <div style="flex:1">
     <div style="font-family:'Rajdhani',sans-serif;font-size:10px;color:var(--amber);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px">Portfolio Loss Comparison</div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <div>
-        <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-family:'Rajdhani',sans-serif;letter-spacing:.06em;text-transform:uppercase">Without Phylax — R500m full equity exposure</div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-family:'Rajdhani',sans-serif;letter-spacing:.06em;text-transform:uppercase">Without Phylax — R500m fully invested</div>
         <div style="height:28px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden;position:relative">
           <div style="width:100%;height:100%;background:rgba(232,64,64,.3);display:flex;align-items:center;padding:0 12px">
-            <span style="font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.06em">&#8209;R64,850,000 &nbsp; (&#8209;12.97%)</span>
+            <span style="font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.06em">−R 63.24m &nbsp; (−12.65%)</span>
           </div>
         </div>
       </div>
       <div>
         <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-family:'Rajdhani',sans-serif;letter-spacing:.06em;text-transform:uppercase">With Phylax 5% allocation</div>
         <div style="height:28px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden;position:relative">
-          <div style="width:83%;height:100%;background:rgba(0,196,212,.25);display:flex;align-items:center;padding:0 12px">
-            <span style="font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.06em">&#8209;R53,864,219 &nbsp; (&#8209;10.77%)</span>
+          <div style="width:93%;height:100%;background:rgba(0,196,212,.25);display:flex;align-items:center;padding:0 12px">
+            <span style="font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.06em">−R 58.78m &nbsp; (−11.76%)</span>
           </div>
         </div>
       </div>
@@ -375,8 +363,8 @@ body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;mi
   <div style="width:1px;background:rgba(255,167,38,.25);align-self:stretch;margin:0 24px"></div>
   <div class="sv-right">
     <div class="ratio-lbl">Protection-to-Cost Ratio</div>
-    <div class="ratio-val">13.6&#10005;</div>
-    <div style="font-size:10px;color:var(--muted);margin-top:4px">R6.16m saved &#247; R462,840 options cost</div>
+    <div class="ratio-val">6.0&#10005;</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:4px">R 4.46m saved &#247; R 747k premium</div>
   </div>
 </div>
 
@@ -384,53 +372,45 @@ body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;mi
 <div class="sh teal">Full Portfolio Comparison — With vs Without Phylax</div>
 <div class="hero-grid">
   <div class="hero-card hero-bad">
-    <div class="hero-title">&#10007; Without Phylax — Full Equity Exposure</div>
-    <div class="hero-main">R 435,150,000</div>
-    <div class="hero-sub">Portfolio value on 1 April 2026</div>
+    <div class="hero-title">&#10007; Without Phylax — Fully Invested</div>
+    <div class="hero-main">R 436.76m</div>
+    <div class="hero-sub">Portfolio value on 31 March 2026</div>
     <div class="hero-rows">
-      <div class="hero-row"><span class="hr-k">Starting value</span><span class="hr-v">R 500,000,000</span></div>
-      <div class="hero-row"><span class="hr-k">ALSI return (&#8209;12.97%)</span><span class="hr-v" style="color:var(--red)">&#8209;12.97%</span></div>
-      <div class="hero-row"><span class="hr-k">Rand loss</span><span class="hr-v" style="color:var(--red)">&#8209; R 64,850,000</span></div>
-      <div class="hero-row"><span class="hr-k">Portfolio return</span><span class="hr-v" style="color:var(--red)">&#8209;12.97%</span></div>
+      <div class="hero-row"><span class="hr-k">Starting value</span><span class="hr-v">R 500.00m</span></div>
+      <div class="hero-row"><span class="hr-k">ALSI price return</span><span class="hr-v" style="color:var(--red)">−12.97%</span></div>
+      <div class="hero-row"><span class="hr-k">Dividends (3.8% p.a., 31 days)</span><span class="hr-v">+0.32%</span></div>
+      <div class="hero-row"><span class="hr-k">Portfolio return</span><span class="hr-v" style="color:var(--red)">−12.65%</span></div>
       <div class="hero-row" style="background:rgba(232,64,64,.08);border:1px solid rgba(232,64,64,.15)">
         <span class="hr-k" style="font-weight:600;color:var(--white)">Ending value</span>
-        <span class="hr-v" style="color:#ef5350;font-size:13px;font-weight:700">R 435,150,000</span>
+        <span class="hr-v" style="color:#ef5350;font-size:13px;font-weight:700">R 436.76m</span>
       </div>
     </div>
   </div>
   <div class="hero-card hero-good">
     <div class="hero-title">&#10003; With Phylax 5% Allocation</div>
-    <div class="hero-main">R 446,135,781</div>
-    <div class="hero-sub">Portfolio value on 1 April 2026</div>
+    <div class="hero-main">R 441.22m</div>
+    <div class="hero-sub">Portfolio value on 31 March 2026</div>
     <div class="hero-rows">
-      <div class="hero-row"><span class="hr-k">Starting value</span><span class="hr-v">R 500,000,000</span></div>
-      <div class="hero-row">
-        <span class="hr-k">Equity book (R475m at &#8209;12.97%)</span>
-        <span class="hr-v" style="color:var(--red)">R 413,067,500</span>
-      </div>
-      <div class="hero-row">
-        <span class="hr-k">Phylax fund value (R25m)</span>
-        <span class="hr-v" style="color:var(--teal2)">R 33,068,948</span>
-      </div>
-      <div class="hero-row">
-        <span class="hr-k">Phylax return on allocation</span>
-        <span class="hr-v" style="color:var(--teal2)">+11.7%</span>
-      </div>
+      <div class="hero-row"><span class="hr-k">Starting value</span><span class="hr-v">R 500.00m</span></div>
+      <div class="hero-row"><span class="hr-k">Equity book (R475m)</span><span class="hr-v" style="color:var(--red)">R 414.92m</span></div>
+      <div class="hero-row"><span class="hr-k">Phylax fund value (R25m), net of fees</span><span class="hr-v" style="color:var(--teal2)">R 26.30m</span></div>
+      <div class="hero-row"><span class="hr-k">Phylax return on allocation</span><span class="hr-v" style="color:var(--teal2)">+5.2%</span></div>
       <div class="hero-row" style="background:rgba(0,196,212,.1);border:1px solid rgba(0,196,212,.22)">
         <span class="hr-k" style="font-weight:600;color:var(--white)">Ending value</span>
-        <span class="hr-v" style="color:var(--teal2);font-size:13px;font-weight:700">R 446,136,448</span>
+        <span class="hr-v" style="color:var(--teal2);font-size:13px;font-weight:700">R 441.22m</span>
       </div>
     </div>
   </div>
 </div>
 
+
 <!-- KEY METRICS -->
 <div class="sh teal">Key Performance Metrics — March 2026</div>
 <div class="g4" style="margin-bottom:22px">
-  <div class="mc"><div class="mc-l">Phylax Fund Return</div><div class="mc-v" style="color:var(--teal2)">+11.7%</div><div class="mc-s">vs ALSI: &#8209;12.97%</div></div>
-  <div class="mc g"><div class="mc-l">Capital Saved</div><div class="mc-v" style="color:var(--green)">R 6.16m</div><div class="mc-s">Portfolio loss reduced by 16.9%</div></div>
-  <div class="mc a"><div class="mc-l">Protection Cost</div><div class="mc-v" style="color:var(--amber)">R 462,840</div><div class="mc-s">Funded entirely from JIBAR yield — zero capital at risk</div></div>
-  <div class="mc p"><div class="mc-l">Portfolio Return</div><div class="mc-v" style="color:var(--plat)">&#8209;10.77%</div><div class="mc-s">vs &#8209;12.97% without Phylax</div></div>
+  <div class="mc"><div class="mc-l">Phylax Fund Return (net)</div><div class="mc-v" style="color:var(--teal2)">+5.2%</div><div class="mc-s">vs ALSI: −12.97% · +3.4% if exited at a 25% discount to mid</div></div>
+  <div class="mc g"><div class="mc-l">Capital Saved</div><div class="mc-v" style="color:var(--green)">R 4.46m</div><div class="mc-s">Portfolio loss reduced by 7.1%</div></div>
+  <div class="mc a"><div class="mc-l">Option Premium</div><div class="mc-v" style="color:var(--amber)">R 747k</div><div class="mc-s">Sized from carry headroom; the fund can still fall below par</div></div>
+  <div class="mc p"><div class="mc-l">Portfolio Return</div><div class="mc-v" style="color:var(--plat)">−11.76%</div><div class="mc-s">vs −12.65% without Phylax</div></div>
 </div>
 
 <!-- ASSUMPTIONS -->
@@ -440,31 +420,31 @@ body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;mi
     <div>
       <div class="as-row"><span class="as-k">ALSI Entry (28 Feb 2026)</span><span class="as-v">119,500 pts</span></div>
       <div class="as-row"><span class="as-k">ALSI Exit (31 Mar 2026)</span><span class="as-v">104,000 pts</span></div>
-      <div class="as-row"><span class="as-k">ALSI Monthly Return</span><span class="as-v">&#8209;12.97%</span></div>
+      <div class="as-row"><span class="as-k">ALSI Monthly Return</span><span class="as-v">−12.97%</span></div>
       <div class="as-row"><span class="as-k">ALSI Peak (2 Mar 2026)</span><span class="as-v">121,329 pts</span></div>
     </div>
     <div>
-      <div class="as-row"><span class="as-k">JIBAR Rate</span><span class="as-v">7.50% p.a.</span></div>
-      <div class="as-row"><span class="as-k">Options Type</span><span class="as-v">ALSI Puts (SAFEX)</span></div>
-      <div class="as-row"><span class="as-k">Strike (10% OTM)</span><span class="as-v">107,550</span></div>
-      <div class="as-row"><span class="as-k">Expiry (June quarter)</span><span class="as-v">90-day cycle</span></div>
+      <div class="as-row"><span class="as-k">JIBAR → ZARONIA</span><span class="as-v">7.00% → 6.85%</span></div>
+      <div class="as-row"><span class="as-k">Pricing</span><span class="as-v">Black-76 + assumed skew</span></div>
+      <div class="as-row"><span class="as-k">Strike (15% OTM)</span><span class="as-v">101 575</span></div>
+      <div class="as-row"><span class="as-k">Ladder</span><span class="as-v">4 SAFEX expiries, SAVI-weighted</span></div>
     </div>
     <div>
-      <div class="as-row"><span class="as-k">Implied Vol (SAVI)</span><span class="as-v">18% at entry</span></div>
-      <div class="as-row"><span class="as-k">Dividend Yield</span><span class="as-v">3.80%</span></div>
-      <div class="as-row"><span class="as-k">Contracts Purchased</span><span class="as-v">76</span></div>
-      <div class="as-row"><span class="as-k">Options Budget</span><span class="as-v">R 463,014</span></div>
+      <div class="as-row"><span class="as-k">Entry SAVI (assumed)</span><span class="as-v">18%</span></div>
+      <div class="as-row"><span class="as-k">Exit SAVI (spike model)</span><span class="as-v">29.2%</span></div>
+      <div class="as-row"><span class="as-k">Contracts Purchased</span><span class="as-v">43</span></div>
+      <div class="as-row"><span class="as-k">Premium Paid</span><span class="as-v">R 747k</span></div>
     </div>
   </div>
 </div>
 
 <!-- IMPORTANT CONTEXT NOTE -->
 <div class="note g">
-  <strong style="color:var(--green)">Why the Phylax return of +11.7% is credible in this scenario:</strong> The fund purchased put options deeply out of the money (10% below the index). When the ALSI fell 12.97%, the puts moved from deeply OTM to 3,550 points in the money. The delta-gamma-vega effect means the payout is non-linear — a 13% index fall translates to a large multiple on the small premium paid. This is exactly how tail-risk protection is designed to work: inexpensive to hold (funded by yield), explosive when needed. The 13.6&times; protection-to-cost ratio confirms the structural logic.
+  <strong style="color:var(--green)">How to read the result:</strong> Roughly 35% of the capital saved comes from the options (net of premium) and 74% from holding the 5% sleeve in cash instead of equity — a saving a plain 5% cash allocation would also have delivered. The entry SAVI of 18% is an assumption (no SAVI history for March 2026 is held here) and the exit SAVI is the central spike-model estimate, so the option value is a model figure. Near-dated rungs were not sold; they are marked at model mid.
 </div>
 
 <div class="note t" style="margin-bottom:8px">
-  <strong style="color:var(--teal2)">Important note — fund was not live in March 2026:</strong> This is a modelled historical scenario, not actual fund performance. The Phylax Macro Protector Fund was not operational in March 2026. The ALSI price data is sourced from publicly available market data (FX Leaders, TradingView, Yahoo Finance — March 2026). The options payout uses Black-Scholes pricing with conservative delta-gamma-vega approximations calibrated to the fund's SAFEX execution model. Actual results would depend on live execution, market liquidity, options pricing at the time, and the implied volatility surface at trade date. All calculations are illustrative.
+  <strong style="color:var(--teal2)">Important note — fund was not live in March 2026:</strong> This is a modelled scenario, not actual fund performance. It applies today's strategy (a one-off ladder bought on 28 February, no rolling or harvesting) with the same Black-76 and skew engine as the live dashboard. Skew is an assumed placeholder, not calibrated to SAFEX data. Actual results would depend on live execution, bid-offer spreads, available strikes and the implied-volatility surface at trade date. All calculations are illustrative.
 </div>
 
 <div class="source">
@@ -475,7 +455,7 @@ body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;mi
 </div>
 
 <div class="disc">
-  This document is for information and discussion purposes only. It does not constitute an offer, solicitation or investment advice. The Phylax Capital Macro Protector Fund was not live in March 2026 and these figures represent a hypothetical back-test of the fund strategy against real market data. Past performance of a modelled strategy does not guarantee future results. Options payout approximations use Black-Scholes pricing with conservative multipliers for delta, gamma and vega effects. Actual payout would depend on live SAFEX execution, bid-offer spreads, available strikes and prevailing implied volatility at trade date.
+  This document is for information and discussion purposes only. It does not constitute an offer, solicitation or investment advice. The Phylax Capital Macro Protector Fund was not live in March 2026 and these figures represent a hypothetical reconstruction of the fund strategy against real market levels. Past performance of a modelled strategy does not guarantee future results. Actual payout would depend on live SAFEX execution, bid-offer spreads, available strikes and prevailing implied volatility at trade date.
 </div>
 </div>
 </body>
