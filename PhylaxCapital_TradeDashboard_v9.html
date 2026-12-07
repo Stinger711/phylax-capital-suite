@@ -2120,12 +2120,13 @@ textarea:focus{border-color:var(--teal2)}
                 background:rgba(224,160,32,.06);font-size:9px;line-height:1.45;color:var(--muted)">
       <strong style="color:var(--amber,#e0a020);font-family:'Rajdhani',sans-serif;letter-spacing:.5px">
       VALUATION METHODOLOGY</strong><br>
-      Option book valued on a single flat at-the-money volatility (SAVI) applied to every strike
-      and every expiry. No skew or term-structure adjustment is applied. SAFEX ALSI downside puts
-      carry pronounced negative skew, so this <strong>understates fair value</strong> of the book
-      and correspondingly <strong>overstates</strong> the contract count affordable within the
-      convexity budget. NAV, unit price, drawdown, HWM and performance-fee figures all carry this
-      bias. Correction pending strike-level volatility surface data.
+      Each option is valued at its own strike vol: the SAVI at-the-money level plus an
+      <strong>assumed</strong> downside skew (slope <span id="skew-slope-txt">0.40</span>, capped at +<span id="skew-cap-txt">15</span> vol points, steeper at shorter
+      tenors). The skew is a placeholder, <strong>not calibrated to SAFEX data</strong>: it was set so a
+      6-month 10%-OTM put costs about 87% more than at flat vol, the gap found in the earlier skew analysis.
+      There is still no term-structure adjustment to the SAVI level itself. NAV, unit price, drawdown, HWM and
+      performance-fee figures carry this assumption until it is replaced with SAFEX strike-level settlement vols
+      or the exchange's fitted skew parameters. Entries marked with earlier builds were priced at flat vol.
     </div>
     <div class="g2">
       <table class="bs-table">
@@ -2135,6 +2136,7 @@ textarea:focus{border-color:var(--teal2)}
         <tr><td>TTE (t)</td><td id="b-T">—</td><td>Days ÷ 365</td></tr>
         <tr><td>JIBAR (r)</td><td id="b-r">—</td><td>Risk-free proxy</td></tr>
         <tr><td>Vol (σ)</td><td id="b-iv">—</td><td>SAVI ATM</td></tr>
+        <tr><td>Strike vol (σ<sub>K</sub>)</td><td id="b-ivEff">—</td><td>SAVI + assumed skew</td></tr>
         <tr><td>Div Yield (q)</td><td id="b-dY">—</td><td>~3.8% p.a. (priced into F)</td></tr>
         <tr class="sep"><td colspan="3"></td></tr>
         <tr><td>d1</td><td id="b-d1">—</td><td>(ln(F/K)+(σ²/2)t)/(σ√t)</td></tr>
@@ -2245,8 +2247,8 @@ textarea:focus{border-color:var(--teal2)}
 // BUILD_VERSION is the single source of truth and is displayed in the header
 // and the document title. BUMP IT ON EVERY DELIVERED BUILD — reloading into a
 // stale file is otherwise invisible, and has already cost real debugging time.
-var BUILD_VERSION='v51';
-var BUILD_ID=BUILD_VERSION+'-20260903-2010';
+var BUILD_VERSION='v52';
+var BUILD_ID=BUILD_VERSION+'-20261207-1500';
 var BUILD_FEATURES=['ymdLocal','parBudget','rollingAnnualHorizon','vatAllFees',
   'feeRateHistory','budgetReconciliation','optionA-nearExpiry','j200SanityBand',
   'scenarioRoles','archivedRole','uninitGuard','monotonicSettleDate',
@@ -2325,9 +2327,36 @@ function normPDF(x){ return Math.exp(-.5*x*x)/Math.sqrt(2*Math.PI); }
 // call site at once and eliminates the renderer-level duplication that
 // was the single highest-risk item in the migration audit.
 // ════════════════════════════════════════════════════════════════════
-var PRICING_MODEL_VERSION = 'black76';
+var PRICING_MODEL_VERSION = 'black76+skew-assumed';
 
 function bsForward(S,r,q,T){ return S*Math.exp((r-q)*T); }
+
+// ── SKEW (v52) ───────────────────────────────────────────────────────
+// PLACEHOLDER skew, NOT exchange-calibrated. Every option is priced at its
+// own strike vol:  sigma(K) = SAVI + SKEW_SLOPE * max(0, -ln(K/F)) / sqrt(T)
+// capped at +SKEW_MAX_UPLIFT vol points. Properties: zero at/above the
+// forward; grows with distance OTM; decays as 1/sqrt(T) (short tenors are
+// steeper in log-moneyness); the uplift in vol points does not scale with
+// the SAVI level, so the vol-spike model (calcCrashVol) keeps acting on the
+// ATM level and skew rides on top of it.
+// SKEW_SLOPE=0.40 was solved so that a 6-month 10%-OTM put is priced ~87%
+// above its flat-SAVI price (SAVI 21%, r 7%, q 3.8%) — the same gap found in
+// the earlier skew analysis. It is a bridge until SAFEX strike-level
+// settlement vols or the fitted skew parameters replace it.
+// Build-level constants, deliberately NOT a UI toggle: a per-device switch
+// would let two browsers mark the same book at different NAVs.
+var SKEW_ENABLED=true;
+var SKEW_SLOPE=0.40;
+var SKEW_MAX_UPLIFT=0.15;
+var SKEW_STATUS='assumed';   // 'assumed' until calibrated to SAFEX data
+function skewVol(atmIv,F,K,T){
+  if(!SKEW_ENABLED||!(atmIv>0)||!(T>0)||!(F>0)||!(K>0)) return atmIv;
+  var x=-Math.log(K/F);               // >0 when the strike is below the forward
+  if(x<=0) return atmIv;
+  var up=SKEW_SLOPE*x/Math.sqrt(T);
+  if(up>SKEW_MAX_UPLIFT) up=SKEW_MAX_UPLIFT;
+  return atmIv+up;
+}
 
 // Bundled Black-76 price + Greeks for a put. Returns points and Rand.
 function bsBlack76(S,K,r,q,iv,T){
@@ -2344,6 +2373,10 @@ function bsBlack76(S,K,r,q,iv,T){
       delta:-disc0*(K>F?1:0),gamma:0,gammaSpot:0,thetaPerDayR:0,vegaR:0};
   }
   var sqrtT=Math.sqrt(T);
+  // v52: `iv` is the ATM (SAVI) vol; everything below runs at the strike vol.
+  // Greeks are sticky-strike (vol held fixed per strike), the usual convention.
+  var ivAtm=iv;
+  iv=skewVol(ivAtm,F,K,T);
   var d1=(Math.log(F/K)+(iv*iv/2)*T)/(iv*sqrtT);
   var d2=d1-iv*sqrtT;
   var disc=Math.exp(-r*T);
@@ -2355,8 +2388,23 @@ function bsBlack76(S,K,r,q,iv,T){
   // Merton form used previously, which is structurally wrong for a
   // futures-style underlying).
   var thetaAnn=-(F*nd1*iv*disc)/(2*sqrtT)+r*K*disc*Nnd2-r*F*disc*Nnd1;
+  // v52 skew consistency. The skew is a function of moneyness ln(K/F) and tenor,
+  // so it moves when F or T move. Without the two terms below, delta and theta
+  // would describe a flat-vol option while the daily reprice (which re-evaluates
+  // the skew) moves differently — and theta drives carry-neutral sizing.
+  //   d(sigma)/dF = SLOPE/(F*sqrtT)           -> delta += disc*n(d1)*SLOPE
+  //   d(sigma)/dt = SLOPE*x/(2*T^1.5)  (F fixed, same convention as thetaAnn)
+  //                                           -> thetaAnn += F*n(d1)*disc*SLOPE*x/(2T)
+  // Both vanish where the uplift is capped or the strike is at/above the forward.
+  if(SKEW_ENABLED){
+    var skewX=-Math.log(K/F);
+    if(skewX>0 && SKEW_SLOPE*skewX/sqrtT<SKEW_MAX_UPLIFT){
+      thetaAnn+=F*nd1*disc*SKEW_SLOPE*skewX/(2*T);
+      delta+=disc*nd1*SKEW_SLOPE;
+    }
+  }
   var vegaR=F*sqrtT*nd1*disc*0.01*10;
-  return {F:F,d1:d1,d2:d2,putPoints:putPoints,putPriceR:Math.max(0,putPoints*10),
+  return {F:F,d1:d1,d2:d2,ivEff:iv,ivAtm:ivAtm,skewPts:iv-ivAtm,putPoints:putPoints,putPriceR:Math.max(0,putPoints*10),
     delta:delta,gamma:gamma,gammaSpot:gamma*Math.exp((r-q)*T),
     // Math.abs() here forced every option to look like it was bleeding.
     // thetaAnn is already signed (negative = decay), so negate once to
@@ -2381,6 +2429,9 @@ function bsGamma(S,K,r,q,iv,T){ return bsBlack76(S,K,r,q,iv,T).gamma; }
 function bsVega(S,K,r,q,iv,T){ return bsBlack76(S,K,r,q,iv,T).vegaR; }
 
 // ── Implied volatility solver — Newton-Raphson with bisection fallback.
+//    v52: solves for the ATM-equivalent vol (the input to bsBlack76), so a
+//    logged implied vol is comparable with SAVI whatever the strike. ──
+//    (original note follows)
 //    Not yet wired into any UI control; available for future SAVI
 //    cross-validation. Returns null if no solution found in bounds. ──
 function bsImpliedVol(targetPriceR,S,K,r,q,T){
@@ -4995,7 +5046,7 @@ if(ladderHeld===0){ cs.className='carry-ok'; cs.textContent='ℹ No contracts he
   // BS table
   c('b-S').textContent=S.toLocaleString();c('b-F').textContent=Math.round(fwdF).toLocaleString();c('b-K').textContent=K.toLocaleString();
   c('b-T').textContent=T.toFixed(6);c('b-r').textContent=fP(r,2);
-  c('b-iv').textContent=fP(iv,2);c('b-dY').textContent=fP(q,2);
+  c('b-iv').textContent=fP(iv,2);if(c('skew-slope-txt'))c('skew-slope-txt').textContent=SKEW_SLOPE.toFixed(2);if(c('skew-cap-txt'))c('skew-cap-txt').textContent=(SKEW_MAX_UPLIFT*100).toFixed(0);if(c('b-ivEff'))c('b-ivEff').textContent=fP(g76.ivEff||iv,2)+(g76.skewPts>0?'  (+'+(g76.skewPts*100).toFixed(1)+' pts)':'');c('b-dY').textContent=fP(q,2);
   c('b-d1').textContent=f4(d1);c('b-d2').textContent=f4(d2);
   c('b-Nd1').textContent=f4(Nd1);c('b-Nd2').textContent=f4(Nd2);
   c('b-Nnd2').textContent=f4(Nnd2);c('b-nd1').textContent=f4(nd1);
@@ -5048,7 +5099,7 @@ if(ladderHeld===0){ cs.className='carry-ok'; cs.textContent='ℹ No contracts he
     carryRatio:carryRatio.toFixed(2),hedgeMultiple:hedgeMultiple.toFixed(2),
     recommended,held,tradeRequired,bookValue:Math.round(bookValue),
     navM:(NAV/1e6).toFixed(2),expiry:expiryStr,
-    pricingModel:PRICING_MODEL_VERSION,forwardPrice:Math.round(fwdF)};
+    pricingModel:PRICING_MODEL_VERSION,forwardPrice:Math.round(fwdF),ivEff:f4(g76.ivEff)};
 
   // Refresh ladder panels
   renderLadderPanel();
@@ -7417,8 +7468,8 @@ function reportCoverage(opts){
   console.log('   · LOW/HIGH band = '+VOL_BAND.low+'x / '+VOL_BAND.high+'x of the central curve\'s excess.');
   console.log('     CONSTRUCTED, not independently fitted — the 2008/2015-16 cross-checks were');
   console.log('     described as "more muted" without published coefficients.');
-  console.log('   · flat vol across strikes and tenors (no skew). Deep OTM puts carry negative');
-  console.log('     skew, so real cost is HIGHER and real coverage per rand LOWER than shown.');
+  console.log('   · strike vol = SAVI + ASSUMED skew (slope '+SKEW_SLOPE+', cap +'+(SKEW_MAX_UPLIFT*100)+' pts); placeholder, not');
+  console.log('     calibrated to SAFEX data. Real deep-OTM cost may differ; replace when data arrives.');
   console.log('   · each tranche valued at its own time to expiry, at today\'s TTE.');
   console.log('   · no transaction cost, liquidity or market-impact assumption in the exit.');
   return g;
@@ -7649,7 +7700,7 @@ function renderCoveragePlanner(){
      +'Curve assumes NO further purchases; in practice maintenance buying at the long end holds it flat. '
      +'Rungs with under '+(window._planner?window._planner.minRungDays:45)+' days left are skipped: too little life to add sustained coverage. '
      +'Vol spike from calcCrashVol (2020-calibrated, R\u00b2=0.91, 15 points, single episode). '
-     +'Flat vol, no skew &mdash; real coverage per rand is LOWER. Modelled, not observed.'
+     +'Strike vols = SAVI plus an <em>assumed</em> skew (not calibrated to SAFEX data). Modelled, not observed.'
    +'</div>';
 }
 
@@ -8011,8 +8062,8 @@ function renderLog(){
     var tc=e.tradeType==='BUY'?'var(--teal2)':e.tradeType==='SELL'?'var(--red)':'var(--amber)';
     var rc=e.tradeType==='BUY'?'buy-row':e.tradeType==='SELL'?'sell-row':'hold-row';
     var modelTag=e.pricingModel||'spot_bs';
-    var modelBadge=modelTag==='black76'
-      ?'<span title="Priced with Black-76 (forward) model" style="font-size:7px;color:var(--teal2);border:1px solid rgba(0,196,212,.3);border-radius:2px;padding:0 3px;margin-left:5px;vertical-align:middle">B76</span>'
+    var modelBadge=modelTag.indexOf('black76')===0
+      ?'<span title="'+(modelTag.indexOf('skew')>0?'Priced with Black-76 (forward) model plus an assumed skew (not yet calibrated to SAFEX data)':'Priced with Black-76 (forward) model at flat vol (no skew)')+'" style="font-size:7px;color:var(--teal2);border:1px solid rgba(0,196,212,.3);border-radius:2px;padding:0 3px;margin-left:5px;vertical-align:middle">B76</span>'
       :'<span title="Priced with legacy spot Black-Scholes model — not directly comparable to Black-76 entries" style="font-size:7px;color:var(--amber);border:1px solid rgba(232,160,32,.3);border-radius:2px;padding:0 3px;margin-left:5px;vertical-align:middle">BS</span>';
     html+='<tr class="'+rc+'">'
       +'<td style="white-space:nowrap;color:var(--muted)">'+e.ts+modelBadge+'</td>'
